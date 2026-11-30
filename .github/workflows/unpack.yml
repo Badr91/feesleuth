@@ -1,7 +1,7 @@
 name: unpack-site
 on:
   push:
-    paths: ['site.zip']
+    paths: ['.github/workflows/unpack.yml']
 permissions:
   contents: write
 jobs:
@@ -10,8 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -oq site.zip
-          rm site.zip
+          unzip -oq 1-site.zip -x ".github/*"
+          rm 1-site.zip
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add -A
