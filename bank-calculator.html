@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Banking Fee Calculator | FeeSleuth</title>
+  <meta name="description" content="Estimate US base-account payment fees for Relay Starter, Mercury and Novo from monthly ACH and domestic wire volume. Published rates checked November 30, 2026.">
+  <link rel="canonical" href="https://feesleuth.com/bank-calculator.html">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Reader Disclosure:</strong> FeeSleuth is reader-supported. Some links may be affiliate links; we may earn a commission at no extra cost to you. <a href="disclosure.html">Learn how we make money</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">SF</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="index.html#guides">Guides</a>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-body">
+    <div class="container-narrow"><span class="eyebrow">Business banking calculator</span><h1>Which $0-monthly-fee account fits your payment volume?</h1><p>Compare published US base-account charges for Relay Starter, Mercury and Novo. Checked November 30, 2026. This covers selected payment fees only, not the full value or every cost of an account.</p>
+<div class="disclosure-box"><strong>Scope:</strong> free/base tiers only. No APY, cash back, paid-plan savings, FX, international wires, cash deposits, card processing, add-ons or third-party fees. Eligibility and payment limits still apply. Results are estimates, not quotes.</div>
+<div class="fc-form">
+<div class="field"><label for="bc-entity">Business structure</label><select id="bc-entity"><option value="entity">Eligible US registered entity</option><option value="sole">Sole proprietor</option></select></div>
+<div class="field"><label for="bc-standard">Standard outgoing ACH / month</label><input id="bc-standard" type="number" min="0" max="10000" step="1" value="20"></div>
+<div class="field"><label for="bc-fast">Faster outgoing ACH / month</label><input id="bc-fast" type="number" min="0" max="10000" step="1" value="5"></div>
+<div class="field"><label for="bc-size">Amount per faster ACH (USD)</label><input id="bc-size" type="number" min="0.01" max="1000000" step="0.01" value="1000"></div>
+<div class="field"><label for="bc-out">Outgoing domestic wires / month</label><input id="bc-out" type="number" min="0" max="10000" step="1" value="2"></div>
+<div class="field"><label for="bc-in">Incoming domestic wires / month</label><input id="bc-in" type="number" min="0" max="10000" step="1" value="1"></div>
+</div><p id="bc-error" role="alert" style="color:#b91c1c"></p><p class="verdict-box" id="bc-result" aria-live="polite"></p>
+<div class="table-wrap"><table class="fc-table"><thead><tr><th>Base account</th><th>Monthly payment fees</th><th>Cost breakdown</th></tr></thead><tbody id="bc-body"></tbody></table></div>
+<h2>Rates behind the result</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>Relay Starter</th><th>Mercury base</th><th>Novo</th></tr></thead><tbody><tr><td>Maintenance + standard ACH</td><td>$0</td><td>$0</td><td>$0</td></tr><tr><td>Faster outgoing ACH</td><td>$1 per same-day transfer</td><td>$0</td><td>1.5%, min $0.50, max $20 each; rounded down to cents</td></tr><tr><td>Outgoing domestic wire</td><td>$8 each</td><td>$0</td><td>Up to $45 each; dashboard shows exact fee</td></tr><tr><td>Incoming domestic wire</td><td>$5 each</td><td>$0</td><td>$0</td></tr></tbody></table></div>
+<p>For Novo, the result is a <strong>range</strong>: the known ACH charge through that charge plus $45 per outgoing domestic wire. Zero is a mathematical lower bound, not a claim that Novo offers free outgoing wires. Because the exact wire fee is not public, the calculator will not invent one or treat its upper bound as a quote.</p>
+<p>All faster ACH transfers are assumed to have the same amount. If amounts vary, calculate each Novo transfer separately because its minimum and maximum apply per transfer. Faster services differ in delivery windows; compare deadlines and transfer limits before sending.</p>
+<p>Mercury does not support sole proprietors. Selecting a registered entity is not approval for an account. Relay and Novo also have owner, country and business restrictions. The calculator does not verify your eligibility.</p>
+<p><a href="guides/best-free-business-bank-accounts-us.html">Read the full account comparison</a> or see <a href="methodology.html">how we check prices</a>.</p><h2>Sources and last check</h2><p>Prices and the features discussed here were checked on November 30, 2026. US-dollar prices unless stated otherwise. Promotional prices, taxes and country-specific offers can differ.</p><ul><li><a href="https://relayfi.com/hc/en-us/articles/35672368525972-Overview-of-the-Starter-Plan/">Relay Starter fees</a></li><li><a href="https://relayfi.com/hc/en-us/articles/35671952781204-Overview-of-Relay-Subscription-Plans/">Relay plan comparison</a></li><li><a href="https://mercury.com/pricing">Mercury pricing</a></li><li><a href="https://support.mercury.com/hc/en-us/articles/53169863094164-Company-structures-Mercury-supports">Mercury supported structures</a></li><li><a href="https://www.novo.co/business-checking/no-fee-checking">Novo no-fee checking</a></li><li><a href="https://www.novo.co/help/what-is-express-ach">Novo Express ACH</a></li><li><a href="https://www.novo.co/help/how-much-does-it-cost-to-send-a-wire">Novo wire fee</a></li><li><a href="https://www.novo.co/help/what-is-the-fee-for-domestic-wires">Novo incoming wires</a></li></ul>    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="privacy.html">Privacy</a></span>
+        <span>Educational content only, not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+<script>
+(function(){
+const ids=['bc-entity','bc-standard','bc-fast','bc-size','bc-out','bc-in'];
+const el=id=>document.getElementById(id), money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function run(){
+ const s=Number(el('bc-standard').value),n=Number(el('bc-fast').value),a=Number(el('bc-size').value),o=Number(el('bc-out').value),i=Number(el('bc-in').value),sole=el('bc-entity').value==='sole';
+ const valid=ids.slice(1).every(id=>el(id).value!==''&&el(id).checkValidity())&&[s,n,o,i].every(Number.isInteger);
+ el('bc-body').textContent='';el('bc-error').textContent=valid?'':'Use whole, non-negative transfer counts and a positive transfer amount within the stated limits.';
+ if(!valid){el('bc-result').textContent='Enter valid amounts to compare.';return;}
+ const relay=n+8*o+5*i,each=Math.floor(Math.min(20,Math.max(.5,a*.015))*100+1e-8)/100,lo=n*each,hi=lo+45*o;
+ const rows=[['Relay Starter',money(relay),money(n)+' faster ACH + '+money(8*o)+' outgoing wires + '+money(5*i)+' incoming wires'],['Mercury base',sole?'Not eligible':money(0),sole?'Sole proprietorships are not supported.':'Published charges for the selected payment types: $0'],['Novo',o?money(lo)+' to '+money(hi):money(lo),money(lo)+' Express ACH ('+money(each)+' each)'+(o?'; outgoing wire fees not quoted publicly, up to '+money(45*o)+' total':'; no outgoing wire fees selected')]];
+ rows.forEach(row=>{let tr=document.createElement('tr');row.forEach(c=>{let td=document.createElement('td');td.textContent=c;tr.appendChild(td)});el('bc-body').appendChild(tr)});
+ let text;
+ if(!sole){text='Mercury has the lowest calculable fee total for this eligible-entity scenario: $0.00. Other accounts may tie; this is not an overall account recommendation.'}
+ else if(o){text='Sole proprietor comparison: Relay is '+money(relay)+'. Novo is '+money(lo)+' to '+money(hi)+'. Check Novo’s outgoing wire quote before naming a cheaper account.'}
+ else if(relay===lo){text='Relay and Novo tie at '+money(relay)+' for the selected payments. Eligibility and features decide.'}
+ else{text=(relay<lo?'Relay Starter':'Novo')+' has the lower calculated fee total for these payment types. This does not compare every account cost.'}
+ el('bc-result').textContent=text;
+}
+ids.forEach(id=>{el(id).addEventListener('input',run);el(id).addEventListener('change',run)});run();
+})();
+</script></body>
+</html>
