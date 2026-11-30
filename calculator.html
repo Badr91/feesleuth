@@ -35,6 +35,7 @@
         <a href="index.html#guides">Guides</a>
         <a href="calculator.html">Fee Calculator</a>
         <a href="tools.html">Tools</a>
+        <a href="fee-changes.html">Fee Changes</a>
         <a href="methodology.html">How We Check Prices</a>
         <a href="about.html">About</a>
       </nav>
@@ -71,7 +72,7 @@
         <thead><tr><th>Provider</th><th>Published rate</th><th>Source (checked November 30, 2026)</th></tr></thead>
         <tbody>
           <tr><td>Wise Business</td><td>Receiving local bank transfers (non-wire): free after a one-time $31 account details fee. USD wire or SWIFT: $6.11 fixed per payment. Currency conversion is a separate fee shown by Wise.</td><td>wise.com/us/pricing/business/receive</td></tr>
-          <tr><td>PayPal (US business)</td><td>Invoice paid by bank (ACH): 1%, capped at $10.00. Checkout and invoicing by card: 3.49% + fixed fee. International commercial and invoice payments: +1.50%. Currency conversion spread: 3.00% typical, 4.00% in some cases.</td><td>paypal.com/us/business/paypal-business-fees (updated by PayPal Nov 4, 2026)</td></tr>
+          <tr><td>PayPal (US business)</td><td>Invoice paid by bank (ACH): 1%, capped at $10.00. Invoice paid by standard credit or debit card, Apple Pay or other third-party wallet: 2.99% + fixed fee. Invoice paid with PayPal Checkout, Venmo or Guest Checkout: 3.49% + fixed fee. International commercial and invoice payments: +1.50%. Currency conversion spread: 3.00% typical, 4.00% in some cases.</td><td>paypal.com/us/business/paypal-business-fees (updated by PayPal Nov 4, 2026)</td></tr>
           <tr><td>Payoneer</td><td>Payer using ACH bank debit (US only): 1%. EU or UK bank account: 1%. Credit card: up to 3.99% + $0.49. Receiving account in your local currency: free. Non-local currency account: 1% (minimum $1).</td><td>payoneer.com/pricing</td></tr>
         </tbody>
       </table>
@@ -89,7 +90,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top:none;padding-top:0;">
-        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="privacy.html">Privacy</a></span>
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="fee-changes.html">Fee Changes</a> · <a href="privacy.html">Privacy</a></span>
         <span>Educational content only, not financial or tax advice.</span>
       </div>
     </div>
@@ -111,8 +112,9 @@
         add("Payoneer: client pays by bank (ACH, UK or EU)",pct(1),"Withdrawal and conversion fees");
       } else if(how==="card"){
         add("Wise Business: card payments",null,"");
-        var p=3.49+(intl?1.5:0)+(fx?3:0);
-        add("PayPal: invoice or checkout by card"+(intl?" (international +1.50%)":""),pct(p),"PayPal's fixed fee (depends on currency)"+(fx?"":"; currency spread if converted"));
+        var ex=(intl?1.5:0)+(fx?3:0);
+        add("PayPal: invoice paid by standard card (2.99%)"+(intl?" (international +1.50%)":""),pct(2.99+ex),"PayPal's fixed fee (depends on currency)"+(fx?"":"; currency spread if converted"));
+        add("PayPal: invoice paid with PayPal Checkout, Venmo or Guest Checkout (3.49%)"+(intl?" (international +1.50%)":""),pct(3.49+ex),"PayPal's fixed fee (depends on currency)"+(fx?"":"; currency spread if converted"));
         add("Payoneer: client pays by card (up to)",pct(3.99),"$0.49 fixed fee");
       } else {
         add("Wise Business: USD wire or SWIFT",6.11,"$31 one-time account details fee");
