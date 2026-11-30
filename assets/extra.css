@@ -1,0 +1,17 @@
+/* Added: guide search and filter, fee calculator */
+.guide-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px}
+.guide-search{flex:1 1 260px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem}
+.guide-chips{display:flex;flex-wrap:wrap;gap:8px}
+.guide-chip{padding:7px 14px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;font-size:.9rem;cursor:pointer}
+.guide-chip.active,.guide-chip:hover{background:#0f172a;color:#fff;border-color:#0f172a}
+.guide-group{margin:0 0 36px}
+.guide-group h3.group-title{margin:0 0 14px;font-size:1.15rem}
+.guide-empty{display:none;padding:24px;border:1px dashed #cbd5e1;border-radius:8px;color:#475569}
+.fc-form{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 20px}
+.fc-form .field{flex:1 1 220px}
+.fc-form label{display:block;font-weight:600;margin-bottom:6px}
+.fc-form input,.fc-form select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem}
+.fc-table{width:100%;border-collapse:collapse;margin:12px 0}
+.fc-table th,.fc-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+.fc-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-na{color:#64748b}
