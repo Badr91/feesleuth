@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FeeSleuth — Clear Finance Software Guides for Freelancers &amp; Small Businesses</title>
-  <meta name="description" content="Independent, side-by-side reviews of invoicing, bookkeeping, business banking, and tax software for US, UK, Canadian, and Australian freelancers and small businesses.">
+  <title>FeeSleuth: What Finance Tools Really Cost, From Published Fees</title>
+  <meta name="description" content="Fee guides and a fee calculator for freelancers and solo LLCs. Every number comes from the provider's own published pricing page and is dated.">
   <link rel="canonical" href="https://feesleuth.com/">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
 </head>
 <body>
   <div class="disclosure-bar">
@@ -23,11 +24,11 @@
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
       <nav class="nav-links" data-nav-links>
-        <a href="tools.html">Recommended Tools</a>
-        <a href="guides/wave-vs-freshbooks.html">Comparisons</a>
-        <a href="#calculator">Tax Calculator</a>
-        <a href="about.html">How We Review</a>
-        <a class="btn btn-primary btn-sm" href="tools.html">View Top Stack →</a>
+        <a href="index.html#guides">Guides</a>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
       </nav>
     </div>
   </header>
@@ -36,156 +37,116 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">For Freelancers, Solo LLCs &amp; Micro-Businesses</span>
-        <h1>Pick the right finance software without the accounting jargon.</h1>
-        <p class="lead">Clear, side-by-side comparisons of invoicing apps, bookkeeping software, business bank accounts, and tax tools—built for solo founders across the US, UK, Canada, and Australia.</p>
+        <span class="eyebrow">Fee guides for freelancers, solo LLCs &amp; small businesses</span>
+        <h1>What do finance tools really cost? Published fees, compared and dated.</h1>
+        <p class="lead">We read each provider's own pricing page, show the numbers with the date we checked them, and explain what the fees mean when you invoice clients, bank, pay people or get paid from abroad.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="tools.html">Explore Recommended Tools</a>
-          <a class="btn btn-outline" href="guides/wave-vs-freshbooks.html">Read: Wave vs. FreshBooks (2026)</a>
+          <a class="btn btn-primary" href="#guides">Browse the guides</a>
+          <a class="btn btn-outline" href="calculator.html">Try the $1,000 payment fee calculator</a>
         </div>
         <div class="trust-row">
-          <span>✓ Software walkthroughs</span>
-          <span>✓ Transparent pricing &amp; hidden-fee checks</span>
-          <span>✓ Built for 1–10 person businesses</span>
+          <span>✓ Fees come from provider pricing pages</span>
+          <span>✓ Every figure carries a date</span>
+          <span>✓ Rankings do not depend on affiliate payout</span>
         </div>
       </div>
     </section>
 
-    <!-- 4 Pillars -->
-    <section class="section">
+    <!-- Guides by category -->
+    <section class="section" id="guides">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Start With What You Need Today</h2>
-            <p>Four foundational pillars of a calm, organized solo business finance stack.</p>
+            <h2>Guides by Category</h2>
+            <p>Search, or pick a category. Fee figures are dated on each page.</p>
           </div>
           <a href="tools.html" class="btn btn-outline btn-sm">See All Tools →</a>
         </div>
-        <div class="grid-4">
-          <article class="card">
-            <div class="card-meta">01 · Invoicing</div>
-            <h3>Get Paid Faster</h3>
-            <p>Compare free and paid invoicing apps with recurring billing, late reminders, and low card/ACH fees.</p>
-            <div class="card-footer">
-              <a href="guides/wave-vs-freshbooks.html">Compare Invoicing →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">02 · Bookkeeping</div>
-            <h3>Automate Expenses</h3>
-            <p>Connect your business bank, snap receipts, and stop dreading quarterly and year-end tax prep.</p>
-            <div class="card-footer">
-              <a href="tools.html#bookkeeping">Top Bookkeeping Apps →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">03 · Banking</div>
-            <h3>Separate Your Money</h3>
-            <p>Zero-monthly-fee business checking accounts and low-fee international multi-currency accounts.</p>
-            <div class="card-footer">
-              <a href="guides/best-free-business-bank-accounts-us.html">Compare Business Banks →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">04 · LLC &amp; Taxes</div>
-            <h3>Stay Tax-Ready</h3>
-            <p>Formation services, payroll for your first hire, and 1099 expense-deduction trackers.</p>
-            <div class="card-footer">
-              <a href="tools.html#taxes">View Tax &amp; LLC Tools →</a>
-            </div>
-          </article>
+        <div class="guide-tools">
+          <input class="guide-search" type="search" id="guide-search" placeholder="Search guides" aria-label="Search guides">
+          <div class="guide-chips" role="group" aria-label="Filter by category"><button type="button" class="guide-chip active" data-gfilter="all">All</button><button type="button" class="guide-chip" data-gfilter="invoicing">Invoicing &amp; Accounting</button><button type="button" class="guide-chip" data-gfilter="banking">Business Banking</button><button type="button" class="guide-chip" data-gfilter="international">International Payments</button><button type="button" class="guide-chip" data-gfilter="payments">Payments</button><button type="button" class="guide-chip" data-gfilter="payroll">Payroll &amp; LLC</button></div>
         </div>
+        <div class="guide-group" data-ggroup="invoicing">
+          <h3 class="group-title">Invoicing &amp; Accounting</h3>
+          <div class="grid-3">
+          <article class="card" data-gcard data-gtext="wave vs. freshbooks (2026): which is better for freelancers? wave starts free, while freshbooks adds time tracking, client retainers, and automation. where each one wins and the costs to watch.">
+            <div class="card-meta">Invoicing &amp; Accounting</div>
+            <h3>Wave vs. FreshBooks (2026): Which Is Better for Freelancers?</h3>
+            <p>Wave starts free, while FreshBooks adds time tracking, client retainers, and automation. Where each one wins and the costs to watch.</p>
+            <div class="card-footer"><a href="guides/wave-vs-freshbooks.html">Read guide →</a></div>
+          </article>
+          </div>
+        </div>
+        <div class="guide-group" data-ggroup="banking">
+          <h3 class="group-title">Business Banking</h3>
+          <div class="grid-3">
+          <article class="card" data-gcard data-gtext="best free business bank accounts for us freelancers &amp; llcs $0/month online accounts like relay, mercury, and novo: tax sub-accounts, bookkeeping sync, and llc vs. sole proprietor eligibility.">
+            <div class="card-meta">Business Banking</div>
+            <h3>Best Free Business Bank Accounts for US Freelancers &amp; LLCs</h3>
+            <p>$0/month online accounts like Relay, Mercury, and Novo: tax sub-accounts, bookkeeping sync, and LLC vs. sole proprietor eligibility.</p>
+            <div class="card-footer"><a href="guides/best-free-business-bank-accounts-us.html">Read guide →</a></div>
+          </article>
+          <article class="card" data-gcard data-gtext="mercury vs. relay (2026): which business account fits your llc? wires, cashback cards, savings rates and account structure, from each provider&#x27;s published pricing.">
+            <div class="card-meta">Business Banking</div>
+            <h3>Mercury vs. Relay (2026): Which Business Account Fits Your LLC?</h3>
+            <p>Wires, cashback cards, savings rates and account structure, from each provider&#x27;s published pricing.</p>
+            <div class="card-footer"><a href="guides/mercury-vs-relay-business-banking.html">Read guide →</a></div>
+          </article>
+          </div>
+        </div>
+        <div class="guide-group" data-ggroup="international">
+          <h3 class="group-title">International Payments</h3>
+          <div class="grid-3">
+          <article class="card" data-gcard data-gtext="get paid by international clients: wise vs. paypal vs. payoneer what each service charges to receive client payments, with the 1.50% paypal surcharge and currency spreads explained.">
+            <div class="card-meta">International Payments</div>
+            <h3>Get Paid by International Clients: Wise vs. PayPal vs. Payoneer</h3>
+            <p>What each service charges to receive client payments, with the 1.50% PayPal surcharge and currency spreads explained.</p>
+            <div class="card-footer"><a href="guides/get-paid-international-clients.html">Read guide →</a></div>
+          </article>
+          <article class="card" data-gcard data-gtext="wise business review (2026): what international client payments can cost fee comparison against paypal and bank wires, local usd/gbp/eur/cad/aud details, and limitations.">
+            <div class="card-meta">International Payments</div>
+            <h3>Wise Business Review (2026): What International Client Payments Can Cost</h3>
+            <p>Fee comparison against PayPal and bank wires, local USD/GBP/EUR/CAD/AUD details, and limitations.</p>
+            <div class="card-footer"><a href="guides/wise-business-review-freelancers.html">Read guide →</a></div>
+          </article>
+          </div>
+        </div>
+        <div class="guide-group" data-ggroup="payments">
+          <h3 class="group-title">Payments</h3>
+          <div class="grid-3">
+          <article class="card" data-gcard data-gtext="paypal fees for freelancers (2026): what you actually pay card, checkout, ach and international rates from paypal&#x27;s own fee page, with worked examples.">
+            <div class="card-meta">Payments</div>
+            <h3>PayPal Fees for Freelancers (2026): What You Actually Pay</h3>
+            <p>Card, checkout, ACH and international rates from PayPal&#x27;s own fee page, with worked examples.</p>
+            <div class="card-footer"><a href="guides/paypal-fees-freelancers-explained.html">Read guide →</a></div>
+          </article>
+          </div>
+        </div>
+        <div class="guide-group" data-ggroup="payroll">
+          <h3 class="group-title">Payroll &amp; LLC</h3>
+          <div class="grid-3">
+          <article class="card" data-gcard data-gtext="do you need payroll for a solo llc? gusto costs explained gusto&#x27;s plan prices, per-person and contractor fees, and when a solo owner needs payroll at all.">
+            <div class="card-meta">Payroll &amp; LLC</div>
+            <h3>Do You Need Payroll for a Solo LLC? Gusto Costs Explained</h3>
+            <p>Gusto&#x27;s plan prices, per-person and contractor fees, and when a solo owner needs payroll at all.</p>
+            <div class="card-footer"><a href="guides/payroll-for-solo-llc-gusto-cost.html">Read guide →</a></div>
+          </article>
+          </div>
+        </div>
+        <p class="guide-empty" id="guide-empty">No guide matches that search. Try a provider name such as Wise, PayPal, Mercury or Gusto.</p>
       </div>
     </section>
 
-    <!-- Featured Comparisons -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Featured Software Comparisons</h2>
-            <p>Plain-English breakdowns focused on real costs, limitations, and day-to-day workflow.</p>
+            <h2>New: Fee Calculator</h2>
+            <p>See what a $1,000 client payment costs by provider, using only published rates, dated November 30, 2026.</p>
           </div>
+          <a href="calculator.html" class="btn btn-primary btn-sm">Open the calculator →</a>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-meta">Invoicing &amp; Accounting</div>
-            <h3>Wave vs. FreshBooks (2026): Which Is Better for Freelancers?</h3>
-            <p>Wave starts free, while FreshBooks adds time tracking, client retainers, and automation. Here is where each one wins—and the hidden costs to watch.</p>
-            <div class="card-footer">
-              <span class="badge">Live Guide</span>
-              <a href="guides/wave-vs-freshbooks.html">Read Comparison →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">Business Banking</div>
-            <h3>Best Free Business Bank Accounts for US Freelancers &amp; LLCs</h3>
-            <p>Compare $0/month online accounts like Relay, Mercury, and Novo—including tax sub-accounts, bookkeeping sync, and LLC vs. sole proprietor eligibility.</p>
-            <div class="card-footer">
-              <span class="badge">Live Guide</span>
-              <a href="guides/best-free-business-bank-accounts-us.html">Read Guide →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">International Payments</div>
-            <h3>Wise Business Review (2026): What International Client Payments Can Cost</h3>
-            <p>Stop losing 3%–5% on hidden FX markups. Real fee comparison vs. PayPal and bank wires, local USD/GBP/EUR/CAD/AUD details, and honest limitations.</p>
-            <div class="card-footer">
-              <span class="badge">Live Guide</span>
-              <a href="guides/wise-business-review-freelancers.html">Read Review →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fee Guides -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>New Fee Guides</h2>
-            <p>What these tools really cost, using the providers' own published pricing pages.</p>
-          </div>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-meta">International Payments</div>
-            <h3>Get Paid by International Clients: Wise vs. PayPal vs. Payoneer</h3>
-            <p>What each service charges to receive client payments, with the 1.50% PayPal surcharge and currency spreads explained.</p>
-            <div class="card-footer">
-              <span class="badge">New Guide</span>
-              <a href="guides/get-paid-international-clients.html">Read Comparison →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">Business Banking</div>
-            <h3>Mercury vs. Relay (2026): Which Business Account Fits Your LLC?</h3>
-            <p>Wires, cashback cards, savings rates and account structure, from each provider's published pricing.</p>
-            <div class="card-footer">
-              <span class="badge">New Guide</span>
-              <a href="guides/mercury-vs-relay-business-banking.html">Read Comparison →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">LLC &amp; Payroll</div>
-            <h3>Do You Need Payroll for a Solo LLC? Gusto Costs Explained</h3>
-            <p>Gusto's plan prices, per-person and contractor fees, and when a solo owner needs payroll at all.</p>
-            <div class="card-footer">
-              <span class="badge">New Guide</span>
-              <a href="guides/payroll-for-solo-llc-gusto-cost.html">Read Guide →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">Payments</div>
-            <h3>PayPal Fees for Freelancers (2026): What You Actually Pay</h3>
-            <p>Card, checkout, ACH and international rates from PayPal's own fee page, with worked examples.</p>
-            <div class="card-footer">
-              <span class="badge">New Guide</span>
-              <a href="guides/paypal-fees-freelancers-explained.html">Read Guide →</a>
-            </div>
-          </article>
-        </div>
+        <p>Not sure how we get our numbers? Read <a href="methodology.html">how we check prices</a>.</p>
       </div>
     </section>
 
@@ -244,22 +205,7 @@
       </div>
     </section>
 
-    <!-- Newsletter / Lead Magnet Placeholder -->
-    <section class="section">
-      <div class="container">
-        <div class="newsletter-box">
-          <h2>Get the Free Freelancer Finance Starter Kit</h2>
-          <p>Grab our clean Google Sheets Invoice &amp; Expense Tracker plus our 1-page software checklist—sent straight to your inbox. No spam, unsubscribe anytime.</p>
-          <!-- Replace action="#" with your free Systeme.io, MailerLite, or Brevo form endpoint -->
-          <form class="newsletter-form" action="tools.html" method="get">
-            <input type="email" name="email" placeholder="you@yourbusiness.com" aria-label="Email address" required>
-            <button type="submit" class="btn btn-primary">Get Free Kit →</button>
-          </form>
-          <p style="font-size:0.78rem;margin-top:12px;margin-bottom:0;color:#94a3b8;">We respect your privacy. Read our <a href="privacy.html" style="color:#cbd5e1;text-decoration:underline;">Privacy Policy</a>.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+    </main>
 
   <footer class="site-footer">
     <div class="container">
@@ -272,11 +218,13 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="tools.html">Recommended Tools</a></li>
+            <li><a href="calculator.html">Fee Calculator</a></li>
             <li><a href="guides/wave-vs-freshbooks.html">Wave vs. FreshBooks</a></li>
             <li><a href="guides/best-free-business-bank-accounts-us.html">Best Free US Business Banks</a></li>
             <li><a href="guides/wise-business-review-freelancers.html">Wise Business Review</a></li>
             <li><a href="#calculator">Tax Reserve Calculator</a></li>
-            <li><a href="about.html">About &amp; Editorial Process</a></li>
+            <li><a href="methodology.html">How We Check Prices</a></li>
+            <li><a href="about.html">About</a></li>
           </ul>
         </div>
         <div>
@@ -297,5 +245,6 @@
   </footer>
 
   <script src="assets/app.js"></script>
+  <script src="assets/guides.js"></script>
 </body>
 </html>
