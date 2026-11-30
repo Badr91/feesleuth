@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Calculator: What a Client Payment Costs by Provider | FeeSleuth</title>
+  <meta name="description" content="Published-rate fee calculator for freelancers: what a $1,000 client payment costs with Wise, PayPal and Payoneer. Rates dated and sourced.">
+  <link rel="canonical" href="https://feesleuth.com/calculator.html">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Reader Disclosure:</strong> FeeSleuth is reader-supported. Some links may be affiliate links; we may earn a commission at no extra cost to you. <a href="disclosure.html">Learn how we make money</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">SF</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="index.html#guides">Guides</a>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-body">
+    <div class="container-narrow">
+      <span class="eyebrow">Fee Calculator</span>
+      <h1 style="margin:0 0 16px;">What does a client payment cost you, by provider?</h1>
+      <p>Enter an invoice amount, pick how your client pays, and see the published percentage fees side by side. Rates come from each provider's own pricing page, checked November 30, 2026. This is arithmetic on published rates, not a quote.</p>
+
+      <div class="fc-form">
+        <div class="field"><label for="fc-amount">Client payment (USD)</label><input id="fc-amount" type="number" min="0" step="50" value="1000"></div>
+        <div class="field"><label for="fc-how">How the client pays</label>
+          <select id="fc-how">
+            <option value="bank">Bank transfer (ACH, UK or EU bank)</option>
+            <option value="card">Credit or debit card</option>
+            <option value="wire">USD wire / SWIFT</option>
+          </select></div>
+        <div class="field"><label for="fc-intl">Client location</label>
+          <select id="fc-intl"><option value="us">US client, you receive USD</option><option value="intl">International client</option></select></div>
+      </div>
+      <label style="display:block;margin:0 0 16px"><input id="fc-fx" type="checkbox"> The provider converts currency for me (adds PayPal's 3% typical spread)</label>
+
+      <table class="fc-table" id="fc-out">
+        <thead><tr><th>Provider and path</th><th class="num">Percent fee</th><th class="num">You keep</th><th>Not included</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p style="font-size:.9rem;color:#475569" id="fc-note"></p>
+
+      <h2>The rates we used</h2>
+      <table class="fc-table">
+        <thead><tr><th>Provider</th><th>Published rate</th><th>Source (checked November 30, 2026)</th></tr></thead>
+        <tbody>
+          <tr><td>Wise Business</td><td>Receiving local bank transfers (non-wire): free after a one-time $31 account details fee. USD wire or SWIFT: $6.11 fixed per payment. Currency conversion is a separate fee shown by Wise.</td><td>wise.com/us/pricing/business/receive</td></tr>
+          <tr><td>PayPal (US business)</td><td>Invoice paid by bank (ACH): 1%, capped at $10.00. Checkout and invoicing by card: 3.49% + fixed fee. International commercial and invoice payments: +1.50%. Currency conversion spread: 3.00% typical, 4.00% in some cases.</td><td>paypal.com/us/business/paypal-business-fees (updated by PayPal Nov 4, 2026)</td></tr>
+          <tr><td>Payoneer</td><td>Payer using ACH bank debit (US only): 1%. EU or UK bank account: 1%. Credit card: up to 3.99% + $0.49. Receiving account in your local currency: free. Non-local currency account: 1% (minimum $1).</td><td>payoneer.com/pricing</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Read this before you rely on the result</h2>
+      <ul>
+        <li>Fixed fees (PayPal's per-currency fixed fee, Payoneer's $0.49 on cards) and Wise's conversion fee are listed in the last column, not added to the percentage result.</li>
+        <li>Rates can differ by account, country and volume. Your invoice or statement shows the real fee.</li>
+        <li>"Not available" means the provider does not publish that path for receiving client payments.</li>
+      </ul>
+      <p>More detail: <a href="guides/get-paid-international-clients.html">Wise vs. PayPal vs. Payoneer</a>, <a href="guides/paypal-fees-freelancers-explained.html">PayPal fees explained</a>, and <a href="methodology.html">how we check prices</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="privacy.html">Privacy</a></span>
+        <span>Educational content only, not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+    function run(){
+      var amt=parseFloat($("fc-amount").value)||0, how=$("fc-how").value, intl=$("fc-intl").value==="intl", fx=$("fc-fx").checked;
+      var rows=[];
+      function add(name,fee,notInc){ rows.push([name,fee,notInc]); }
+      var pct=function(p){return amt*p/100};
+      if(how==="bank"){
+        add("Wise Business: local bank transfer",0,"$31 one-time account details fee; currency conversion fee if you convert");
+        add("PayPal: invoice paid by bank (ACH)", intl?null:Math.min(pct(1),10)+(fx?pct(3):0), "Available for US ACH invoices only"+(fx?"":""));
+        add("Payoneer: client pays by bank (ACH, UK or EU)",pct(1),"Withdrawal and conversion fees");
+      } else if(how==="card"){
+        add("Wise Business: card payments",null,"");
+        var p=3.49+(intl?1.5:0)+(fx?3:0);
+        add("PayPal: invoice or checkout by card"+(intl?" (international +1.50%)":""),pct(p),"PayPal's fixed fee (depends on currency)"+(fx?"":"; currency spread if converted"));
+        add("Payoneer: client pays by card (up to)",pct(3.99),"$0.49 fixed fee");
+      } else {
+        add("Wise Business: USD wire or SWIFT",6.11,"$31 one-time account details fee");
+        add("PayPal: wire",null,"");
+        add("Payoneer: wire",null,"Varies by corridor; not published in one rate");
+      }
+      var tb=document.querySelector("#fc-out tbody"); tb.innerHTML="";
+      rows.forEach(function(r){
+        var tr=document.createElement("tr"), na=r[1]===null;
+        var pctTxt=na?"":(amt?(r[1]/amt*100).toFixed(2)+"%":"0.00%");
+        var cells=[r[0], na?"Not available":money(r[1])+(how==="wire"?"":" ("+pctTxt+")"), na?"":money(Math.max(0,amt-r[1])), r[2]];
+        cells.forEach(function(c,i){var td=document.createElement("td"); td.textContent=c; if(i===1||i===2) td.className="num"+(na?" fc-na":""); tr.appendChild(td);});
+        tb.appendChild(tr);
+      });
+      $("fc-note").textContent="Capped fees apply: PayPal ACH is 1% up to $10.00. Percent results exclude the fixed and conversion fees in the last column. Rates checked "+"November 30, 2026.";
+    }
+    ["fc-amount","fc-how","fc-intl","fc-fx"].forEach(function(i){$(i).addEventListener("input",run);$(i).addEventListener("change",run);});
+    run();
+  })();
+  </script>
+</body>
+</html>
