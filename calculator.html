@@ -46,14 +46,14 @@
         <div class="field"><label for="fc-amount">Client payment (USD)</label><input id="fc-amount" type="number" min="0" step="50" value="1000"></div>
         <div class="field"><label for="fc-how">How the client pays</label>
           <select id="fc-how">
-            <option value="bank">Bank transfer (ACH, UK or EU bank)</option>
+            <option value="bank">Bank transfer (ACH or local bank transfer)</option>
             <option value="card">Credit or debit card</option>
             <option value="wire">USD wire / SWIFT</option>
           </select></div>
         <div class="field"><label for="fc-intl">Client location</label>
           <select id="fc-intl"><option value="us">US client, you receive USD</option><option value="intl">International client</option></select></div>
       </div>
-      <label style="display:block;margin:0 0 16px"><input id="fc-fx" type="checkbox"> The provider converts currency for me (adds PayPal's 3% typical spread)</label>
+      <p style="font-size:.9rem;color:#475569;margin:0 0 16px">Conversion costs are not included in any total below. PayPal lists a 3.00% currency conversion spread for all other transactions (or another amount disclosed during the transaction); Wise and Payoneer have their own conversion pricing. Check the provider's page for your currency.</p>
 
       <table class="fc-table" id="fc-out">
         <thead><tr><th>Provider and path</th><th class="num">Fee</th><th class="num">You keep</th><th>Not included</th></tr></thead>
@@ -96,19 +96,20 @@
     var $=function(i){return document.getElementById(i)};
     function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
     function run(){
-      var amt=parseFloat($("fc-amount").value)||0, how=$("fc-how").value, intl=$("fc-intl").value==="intl", fx=$("fc-fx").checked;
+      var amt=parseFloat($("fc-amount").value)||0, how=$("fc-how").value, intl=$("fc-intl").value==="intl";
       var rows=[];
       function add(name,fee,notInc){ rows.push([name,fee,notInc]); }
       var pct=function(p){return amt*p/100};
       if(how==="bank"){
-        add("Wise Business: local bank transfer",0,"$31 one-time account details fee; currency conversion fee if you convert");
-        add("PayPal: invoice paid by bank (ACH)", intl?null:Math.min(pct(1),10)+(fx?pct(3):0), "Available for US ACH invoices only"+(fx?"":""));
-        add("Payoneer: client pays by bank (ACH, UK or EU)",pct(1),"Withdrawal and conversion fees");
+        if(intl){add("Wise Business: bank transfer from an international client",null,"Free only for eligible local (non-wire) receipts in a supported currency, after the one-time $31 account details fee. USD wire or SWIFT is $6.11, see the wire option.");}
+        else{add("Wise Business: local USD bank transfer (non-wire)",0,"Eligible domestic non-wire receipt only, after the one-time $31 account details fee. Conversion fee if you convert.");}
+        add("PayPal: invoice paid by bank (ACH)", intl?null:Math.min(pct(1),10), "Available for US ACH invoices only; excludes currency conversion");
+        add("Payoneer: payer uses ACH bank debit (US only)",intl?null:pct(1),intl?"Payoneer lists 1% for a payer using US ACH debit or an EU or UK bank account. Add the payer's rail to get a quote; other rails vary.":"Withdrawal and conversion fees not included");
       } else if(how==="card"){
         add("Wise Business: card payments",null,"");
-        var ex=(intl?1.5:0)+(fx?3:0);
-        add("PayPal: invoice paid by standard card (2.99%)"+(intl?" (international +1.50%)":""),pct(2.99+ex)+0.49,"Includes the $0.49 USD fixed fee"+(fx?"":"; excludes currency spread if converted"));
-        add("PayPal: invoice paid with PayPal Checkout, Venmo or Guest Checkout (3.49%)"+(intl?" (international +1.50%)":""),pct(3.49+ex)+0.49,"Includes the $0.49 USD fixed fee"+(fx?"":"; excludes currency spread if converted"));
+        var ex=(intl?1.5:0);
+        add("PayPal: invoice paid by standard card (2.99%)"+(intl?" (international +1.50%)":""),pct(2.99+ex)+0.49,"Includes the $0.49 USD fixed fee; excludes currency conversion");
+        add("PayPal: invoice paid with PayPal Checkout, Venmo or Guest Checkout (3.49%)"+(intl?" (international +1.50%)":""),pct(3.49+ex)+0.49,"Includes the $0.49 USD fixed fee; excludes currency conversion");
         add("Payoneer: client pays by card (up to)",pct(3.99)+0.49,"Includes the $0.49 fixed fee");
       } else {
         add("Wise Business: USD wire or SWIFT",6.11,"$31 one-time account details fee");
@@ -123,9 +124,9 @@
         cells.forEach(function(c,i){var td=document.createElement("td"); td.textContent=c; if(i===1||i===2) td.className="num"+(na?" fc-na":""); tr.appendChild(td);});
         tb.appendChild(tr);
       });
-      $("fc-note").textContent="Capped fees apply: PayPal ACH is 1% up to $10.00. Card totals include the $0.49 USD fixed fee; currency conversion fees and spreads are excluded. Rates checked "+"November 30, 2026.";
+      $("fc-note").textContent="Capped fees apply: PayPal ACH is 1% up to $10.00. Card totals include the $0.49 USD fixed fee; currency conversion fees and spreads are excluded (PayPal lists a 3.00% spread for conversions). Rates checked "+"November 30, 2026.";
     }
-    ["fc-amount","fc-how","fc-intl","fc-fx"].forEach(function(i){$(i).addEventListener("input",run);$(i).addEventListener("change",run);});
+    ["fc-amount","fc-how","fc-intl"].forEach(function(i){$(i).addEventListener("input",run);$(i).addEventListener("change",run);});
     run();
   })();
   </script>
