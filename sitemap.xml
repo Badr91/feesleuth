@@ -83,4 +83,14 @@
     <loc>https://feesleuth.com/guides/venmo-business-fees.html</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
+  <url>
+    <loc>https://feesleuth.com/terms.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://feesleuth.com/contact.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
 </urlset>
