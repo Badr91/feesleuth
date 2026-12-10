@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payoneer Fee Calculator: What You Keep After Fees (2026) | FeeSleuth</title>
+  <meta name="description" content="Work out what a Payoneer payment actually costs: the receiving fee, the withdrawal fee and what lands in your bank. Rates from Payoneer's own pricing page, checked December 10, 2026.">
+  <link rel="canonical" href="https://feesleuth.com/payoneer-calculator.html">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <style>
+  @media (max-width: 560px){
+    .pc-wrap{overflow:visible}
+    #pc-out{display:block;width:100%}
+    #pc-out thead{display:none}
+    #pc-out tbody{display:block;width:100%}
+    #pc-out tr{display:block;width:100%;padding:10px 0;border-bottom:1px solid #e6e8ee}
+    #pc-out tr:last-child{border-bottom:none}
+    #pc-out td{display:block;width:auto;border:none;padding:2px 0;text-align:left;white-space:normal}
+    #pc-out td:first-child{font-weight:600}
+    #pc-out td:not(:first-child)::before{content:attr(data-label) ": ";color:#64748b;font-weight:400}
+  }
+  </style>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Reader Disclosure:</strong> FeeSleuth is reader-supported. Some links may be affiliate links; we may earn a commission at no extra cost to you. <a href="disclosure.html">Learn how we make money</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FS</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="index.html#guides">Guides</a>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="fee-changes.html">Fee Changes</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-body">
+    <div class="container-narrow">
+      <span class="eyebrow">Fee Calculator</span>
+      <h1 style="margin:0 0 16px;">Payoneer fee calculator: what actually lands in your bank</h1>
+      <p>A Payoneer payment can be charged twice: once when the money arrives, and again when you withdraw it to a bank account. Enter the amount and both steps below to see what you keep. Rates come from Payoneer's own pricing page, checked December 10, 2026. This is arithmetic on published rates, not a quote for your account.</p>
+
+      <div class="fc-form">
+        <div class="field"><label for="pc-amount">Payment received (USD)</label><input id="pc-amount" type="number" min="0" step="50" value="1000"></div>
+        <div class="field"><label for="pc-receive">How the client pays you</label>
+          <select id="pc-receive">
+            <option value="ach">ACH bank debit, US (1%)</option>
+            <option value="euk">EU or UK bank account (1%)</option>
+            <option value="local">Local-currency account (free)</option>
+            <option value="nonlocal">Other-currency account (1%, min $1)</option>
+            <option value="balance">Another Payoneer balance (free)</option>
+            <option value="card">Credit card (up to 3.99% + $0.49)</option>
+            <option value="paypal">PayPal, US (up to 3.99% + $0.49)</option>
+            <option value="marketplace">Marketplace payout (varies)</option>
+          </select></div>
+        <div class="field"><label for="pc-withdraw">Then you withdraw to your bank</label>
+          <select id="pc-withdraw">
+            <option value="same">Same country, local currency ($1.50)</option>
+            <option value="localw">Local currency, no conversion (1.2% to 4%)</option>
+            <option value="convert">Other currency, with conversion (1.2% to 4%)</option>
+            <option value="none">Keep in Payoneer balance (free)</option>
+          </select></div>
+      </div>
+
+      <div class="table-wrap pc-wrap"><table class="fc-table" id="pc-out">
+        <thead><tr><th>Step</th><th class="num">Fee</th><th class="num">Left over</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p style="font-size:.9rem;color:#475569" id="pc-note"></p>
+
+      <p style="font-size:.9rem;color:#475569;margin:0 0 16px">Where Payoneer publishes a range (withdrawals of 1.2% to 4%), the result shows both ends of that range. Your account shows the exact fee before you confirm a payment.</p>
+
+      <!-- AFFILIATE SLOT: Payoneer referral link goes here after approval. Use rel="sponsored nofollow noopener" and keep the disclosure bar above the fold. -->
+      <div class="cta-strip" style="margin:20px 0;padding:16px 18px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px">
+        <p style="margin:0 0 10px;font-weight:600">Check the rate on your own account</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-outline btn-sm" href="https://www.payoneer.com/pricing/" rel="noopener" target="_blank">Payoneer's published pricing</a>
+          <a class="btn btn-outline btn-sm" href="calculator.html">Compare Wise, PayPal and Payoneer</a>
+          <a class="btn btn-outline btn-sm" href="guides/payoneer-fees-explained.html">Payoneer fees explained</a>
+        </div>
+        <p style="margin:10px 0 0;font-size:.85rem;color:#475569">This page links to Payoneer's pricing page as a plain link. <a href="disclosure.html">Full disclosure</a>.</p>
+      </div>
+
+      <h2>The rates we used</h2>
+      <div class="table-wrap"><table class="fc-table">
+        <thead><tr><th>Step</th><th>Published rate</th></tr></thead>
+        <tbody>
+          <tr><td>From another Payoneer customer's balance</td><td>Free</td></tr>
+          <tr><td>Receiving account in your local currency</td><td>Free</td></tr>
+          <tr><td>Receiving account in a currency that is not your local currency</td><td>1%, minimum $1.00 or equivalent</td></tr>
+          <tr><td>Payer uses US ACH bank debit</td><td>1%</td></tr>
+          <tr><td>Payer uses an EU or UK bank account</td><td>1%</td></tr>
+          <tr><td>Payer uses a credit card, or PayPal in the US</td><td>Up to 3.99% + $0.49 or equivalent</td></tr>
+          <tr><td>Marketplace and platform payouts</td><td>Varies by marketplace, so not calculated here</td></tr>
+          <tr><td>Withdraw to a bank in the same country, in local currency</td><td>$1.50, for example USA to USA in USD</td></tr>
+          <tr><td>Withdraw in the recipient bank's local currency, no conversion</td><td>1.2% to 4%. In some countries a minimum of up to $20 applies</td></tr>
+          <tr><td>Withdraw in another currency, with conversion</td><td>1.2% to 4%</td></tr>
+          <tr><td>Move money between your Payoneer balances</td><td>0.50%</td></tr>
+          <tr><td>Payoneer card, purchase without conversion</td><td>Up to 1.8%, free where the merchant country matches the card's issuing country</td></tr>
+          <tr><td>Payoneer card, purchase with conversion</td><td>Up to 3.5%</td></tr>
+          <tr><td>Cash withdrawal with the card</td><td>$3.15 plus up to 1.8% without conversion, or up to 3.5% with conversion</td></tr>
+          <tr><td>Annual card fee</td><td>$29.95</td></tr>
+          <tr><td>Annual account fee</td><td>$29.95, only if the account receives less than $6,000 or equivalent in any 12 consecutive months</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:.9rem;color:#475569">Source: Payoneer's pricing page, which states it was last updated January 1, 2026, read on December 10, 2026.</p>
+
+      <h2>Worked examples</h2>
+      <ul>
+        <li><strong>$1,000 from a US client by ACH, then withdrawn in USD to a US bank.</strong> 1% to receive is $10.00, plus $1.50 to withdraw. You keep $988.50, so the total cost is 1.15%.</li>
+        <li><strong>$1,000 from a US client by card, then withdrawn with conversion.</strong> Receiving is up to 3.99% + $0.49, or $40.39, leaving $959.61. A 1.2% to 4% withdrawal takes a further $11.52 to $38.38. You keep between $921.23 and $948.09.</li>
+        <li><strong>$1,000 paid into a local-currency receiving account, then withdrawn in that currency.</strong> Receiving is free. The withdrawal is 1.2% to 4%, so $12.00 to $40.00, and you keep $960.00 to $988.00.</li>
+      </ul>
+
+      <h2>What this calculator does not include</h2>
+      <ul>
+        <li>The exchange rate Payoneer uses. The 1.2% to 4% withdrawal fee already covers the conversion, but the rate itself moves, so the dollars you get depend on the rate at the moment of withdrawal.</li>
+        <li>Fees charged by your own bank or an intermediary bank when the money lands.</li>
+        <li>Marketplace fees taken before Payoneer receives anything.</li>
+        <li>A lower card fee. Payoneer publishes "up to 3.99% + $0.49" for card and PayPal receipts, and the calculator uses that maximum, so a card payment can cost less than shown.</li>
+        <li>The annual account fee of $29.95, which applies only if the account receives less than $6,000 in a 12-month period.</li>
+        <li>A rule Payoneer lists for some US customers: a fixed $1.50 per withdrawal or payment up to $50,000 a month, then up to 0.5% above that. Whether it applies depends on your registration date.</li>
+      </ul>
+
+      <h2>How to keep more of a Payoneer payment</h2>
+      <ul>
+        <li>Ask clients to pay by bank transfer, ACH or an EU or UK bank account rather than by card. The card route can cost 3.99% + $0.49 against 1%.</li>
+        <li>Withdraw in the currency of the bank account you are paying into where you can. Same-country local-currency withdrawals are $1.50 instead of a percentage.</li>
+        <li>Withdraw less often. The percentage fee applies to each withdrawal, not to the balance.</li>
+        <li>Compare before you choose a provider. Our <a href="calculator.html">client payment fee calculator</a> puts Wise, PayPal and Payoneer side by side on the same invoice.</li>
+      </ul>
+
+      <p>More detail: <a href="guides/payoneer-fees-explained.html">Payoneer fees explained</a>, <a href="guides/get-paid-international-clients.html">Wise vs. PayPal vs. Payoneer for client payments</a>, and <a href="methodology.html">how we check prices</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="payoneer-calculator.html">Payoneer Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="fee-changes.html">Fee Changes</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span>
+        <span>Educational content only, not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+  (function(){
+    var $ = function(i){ return document.getElementById(i); };
+    function money(n){
+      return "$" + n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+    function receiveFee(how, amt){
+      if(how === "balance" || how === "local") return {min:0, max:0};
+      if(how === "nonlocal") return {min:Math.max(amt*0.01, 1), max:Math.max(amt*0.01, 1)};
+      if(how === "ach" || how === "euk") return {min:amt*0.01, max:amt*0.01};
+      if(how === "card" || how === "paypal") return {min:amt*0.0399 + 0.49, max:amt*0.0399 + 0.49};
+      return null;
+    }
+    function withdrawFee(route, net){
+      if(route === "none") return {min:0, max:0};
+      if(route === "same") return {min:1.50, max:1.50};
+      return {min:net*0.012, max:net*0.04};
+    }
+    function row(label, feeText, leftText){
+      var tr = document.createElement("tr");
+      var labels = ["Step", "Fee", "Left over"];
+      [label, feeText, leftText].forEach(function(text, i){
+        var td = document.createElement("td");
+        td.textContent = text;
+        if(i > 0) td.className = "num";
+        td.setAttribute("data-label", labels[i]);
+        tr.appendChild(td);
+      });
+      return tr;
+    }
+    function run(){
+      var amt = parseFloat($("pc-amount").value) || 0;
+      var how = $("pc-receive").value;
+      var route = $("pc-withdraw").value;
+      var tb = document.querySelector("#pc-out tbody");
+      tb.innerHTML = "";
+      var note = $("pc-note");
+
+      var rec = receiveFee(how, amt);
+      if(!rec){
+        tb.appendChild(row("Receiving fee", "Varies", "Not calculated"));
+        note.textContent = "Marketplace and platform payouts carry their own fees before the money reaches Payoneer, so there is no published rate to apply. Check the payout screen in your marketplace account.";
+        return;
+      }
+      var net = Math.max(0, amt - rec.max);
+      var wd = withdrawFee(route, net);
+      var keepMin = Math.max(0, net - wd.max);
+      var keepMax = Math.max(0, net - wd.min);
+      var feeMin = amt - keepMax;
+      var feeMax = amt - keepMin;
+
+      function range(lo, hi){
+        if(Math.abs(hi - lo) < 0.005) return money(lo);
+        return money(lo) + " to " + money(hi);
+      }
+
+      tb.appendChild(row("Payoneer receiving fee", range(rec.min, rec.max), money(net)));
+      tb.appendChild(row("Withdrawal to your bank", range(wd.min, wd.max), range(keepMin, keepMax)));
+      var pctText = "";
+      if(amt > 0){
+        var pLo = (feeMin/amt*100).toFixed(2), pHi = (feeMax/amt*100).toFixed(2);
+        pctText = (pLo === pHi) ? (pLo + "% of the payment") : (pLo + "% to " + pHi + "% of the payment");
+      }
+      tb.appendChild(row("Total cost", range(feeMin, feeMax), pctText));
+
+      note.textContent = "Rates checked December 10, 2026 against Payoneer's pricing page. Card and PayPal receipts are shown at Payoneer's published maximum of 3.99% + $0.49, so your real fee can be lower. Exchange rates, bank fees and marketplace fees are not included.";
+    }
+    ["pc-amount","pc-receive","pc-withdraw"].forEach(function(id){
+      $(id).addEventListener("input", run);
+      $(id).addEventListener("change", run);
+    });
+    run();
+  })();
+  </script>
+</body>
+</html>
