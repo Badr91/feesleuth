@@ -1,0 +1,40 @@
+/* FeeSleuth: calculator CTA strip.
+   Referenced by the fee calculator pages but never uploaded, so the strip
+   rendered with no background or spacing. Matches the site tokens. */
+
+.calc-cta-strip {
+  margin-top: 24px;
+  padding: 20px 22px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.calc-cta-strip h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.calc-cta-strip p {
+  margin: 0 0 14px;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+}
+
+.calc-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.calc-cta-disclosure {
+  margin: 0 !important;
+  font-size: 0.8rem !important;
+  color: var(--ink-soft) !important;
+}
+
+@media (max-width: 720px) {
+  .calc-cta-buttons { flex-direction: column; align-items: stretch; }
+}
