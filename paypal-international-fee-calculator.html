@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayPal International Fee &amp; Currency Conversion Calculator (2026) | FeeSleuth</title>
+  <meta name="description" content="Calculate PayPal international invoice fees including the 1.50% cross-border fee and 3%–4% currency conversion spread, see what to charge to net your target, and compare Wise Business savings.">
+  <link rel="canonical" href="https://feesleuth.com/paypal-international-fee-calculator.html">
+  <meta property="og:title" content="PayPal International Fee &amp; FX Markup Calculator (2026) | FeeSleuth">
+  <meta property="og:description" content="Find out how much PayPal really takes on international freelance invoices (including hidden FX spreads) and compare Wise Business.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://feesleuth.com/paypal-international-fee-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
+  <link rel="stylesheet" href="assets/feesleuth-fixes.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FeeSleuth PayPal International Fee Calculator",
+    "url": "https://feesleuth.com/paypal-international-fee-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free PayPal international fee and currency conversion spread calculator for freelancers, with reverse invoice math and Wise Business comparison."
+  }
+  </script>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Reader Disclosure:</strong> FeeSleuth is reader-supported. Partner links (<code>/go/...</code>) may earn us a commission at no extra cost to you. <a href="disclosure.html">Full disclosure</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FS</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="bank-calculator.html">Bank Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="eyebrow">Updated 10 December 2026 · Cross-Border FX &amp; Fee Math</span>
+      <h1 style="margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.025em;">PayPal International Fee &amp; Currency Conversion Calculator</h1>
+      <p style="color:var(--ink-muted);max-width:740px;margin:0 0 24px;">PayPal’s headline rate rarely tells the full story on overseas clients. Enter your invoice amount to see the combined impact of PayPal’s base rate, <strong>+1.50% international fee</strong>, and <strong>3%–4% currency conversion spread</strong>.</p>
+      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 10 December 2026</span><span>Sources: paypal.com/us/business/paypal-business-fees (page states last updated 4 November 2026)</span></div>
+
+      <div class="calc-box">
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="pp-amount">Invoice Amount ($ USD)</label>
+            <input type="number" id="pp-amount" value="2000" min="0" step="50">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="pp-type">PayPal Payment Type</label>
+            <select id="pp-type">
+              <option value="0.0299|0.49" selected>Standard card: 2.99% + $0.49</option>
+              <option value="0.0299|0">Goods and services: 2.99%</option>
+              <option value="0.0349|0.49">Checkout or invoicing: 3.49% + $0.49</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="pp-fx">Currency Conversion Spread</label>
+            <select id="pp-fx">
+              <option value="0.03" selected>3.00%: standard spread</option>
+              <option value="0.04">4.00%: paying in a non-listed currency</option>
+              <option value="0.00">0.00%: same currency</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fee component</th>
+                <th>Amount</th>
+                <th>Effective %</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="pp-results"></tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;">
+          PayPal applies the 3.00% spread to most conversions, including a merchant converting a payment received in another currency. The 4.00% figure is PayPal's rate for paying in a currency other than the one the goods or services are listed in. Wise and Payoneer are not modelled here, because both charge fees that depend on the currency pair: Wise publishes "from 0.23%" for conversions on wise.com/us/pricing, and <a href="payoneer-calculator.html">FeeSleuth's Payoneer calculator</a> covers Payoneer's receiving and conversion fees.
+        </p>
+
+        <div class="verdict-box" style="margin:18px 0 0;">
+          <h3 style="margin:0 0 6px;">Reverse Invoice Helper</h3>
+          <p id="pp-summary" style="margin:0;color:#0f172a;"></p>
+        </div>
+
+        <div class="calc-cta-strip">
+          <h3>Stop paying 4.5%–9% on international invoices</h3>
+          <p>Switch overseas clients to local bank transfers (USD ACH, GBP Faster Payments, EUR SEPA) and keep hundreds more every month:</p>
+          <div class="calc-cta-buttons">
+            <a class="btn btn-primary btn-sm" href="/go/wise-business" rel="sponsored nofollow noopener" target="_blank">Open Wise Business ($0/mo) →</a>
+            <a class="btn btn-outline btn-sm" href="guides/wise-business-review-freelancers.html">Read Our Wise Business Review →</a>
+            <a class="btn btn-dark btn-sm" href="calculator.html">Full Multi-Provider Calculator</a>
+          </div>
+          <p class="calc-cta-disclosure">Disclosure: Partner links (<code>/go/...</code>) may earn FeeSleuth a commission at no extra cost to you. PayPal international rates and FX spreads vary by country—always confirm live rates inside PayPal. <a href="disclosure.html">Full disclosure</a>.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;">
+        <h2>Related Fee Calculators</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-meta">Marketplace Fees</div>
+            <h3>Upwork Fee Calculator</h3>
+            <p>Calculate Upwork's service fee, withdrawal fees, and reverse quote target.</p>
+            <div class="card-footer"><a href="upwork-fee-calculator.html">Open Calculator →</a></div>
+          </article>
+          <article class="card">
+            <div class="card-meta">Card &amp; ACH Processing</div>
+            <h3>Stripe Fee Calculator</h3>
+            <p>Compare Stripe international card fees against $5-capped US ACH and Wise.</p>
+            <div class="card-footer"><a href="stripe-fee-calculator.html">Open Calculator →</a></div>
+          </article>
+          <article class="card">
+            <div class="card-meta">Full Comparison</div>
+            <h3>PayPal Fees Explained (Guide)</h3>
+            <p>Deep-dive breakdown of every PayPal freelancer fee and how to reduce them.</p>
+            <div class="card-footer"><a href="guides/paypal-fees-freelancers-explained.html">Read Guide →</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="fee-changes.html">Fee Changes</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span>
+        <span>Educational content only, not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      var amtEl = document.getElementById("pp-amount");
+      var typeEl = document.getElementById("pp-type");
+      var fxEl = document.getElementById("pp-fx");
+      var bodyEl = document.getElementById("pp-results");
+      var sumEl = document.getElementById("pp-summary");
+
+      function money(n) {
+        return "$" + Math.max(0, n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function pct(fee, amt) {
+        if (amt <= 0) return "0.00%";
+        return ((fee / amt) * 100).toFixed(2) + "%";
+      }
+
+      function render() {
+        var amt = Math.max(0, parseFloat(amtEl.value) || 0);
+        var parts = (typeEl.value || "0.0299|0.49").split("|");
+        var base = parseFloat(parts[0]) || 0;
+        var fixed = parseFloat(parts[1]) || 0;
+        var fx = parseFloat(fxEl.value) || 0;
+
+        var baseFee = amt * base;
+        var intlFee = amt * 0.015;
+        var fxFee = amt * fx;
+        var total = amt > 0 ? baseFee + intlFee + fxFee + fixed : 0;
+        var net = Math.max(0, amt - total);
+        var rate = base + 0.015 + fx;
+        var rev = amt > 0 ? (amt + fixed) / (1 - rate) : 0;
+
+        bodyEl.innerHTML =
+          "<tr><td><strong>PayPal base rate</strong></td><td>" + money(baseFee) + "</td><td>" + pct(baseFee, amt) + "</td><td>" + (base * 100).toFixed(2) + "% of the invoice" + (fixed > 0 ? " plus a $" + fixed.toFixed(2) + " fixed fee" : ", no fixed fee") + "</td></tr>" +
+          "<tr><td><strong>International fee</strong></td><td>" + money(intlFee) + "</td><td>" + pct(intlFee, amt) + "</td><td>1.50% on cross-border commercial and invoicing transactions</td></tr>" +
+          "<tr><td><strong>Currency conversion spread</strong></td><td>" + money(fxFee) + "</td><td>" + pct(fxFee, amt) + "</td><td>" + (fx > 0 ? (fx * 100).toFixed(2) + "% spread, built into PayPal's exchange rate" : "No conversion: same currency in and out") + "</td></tr>" +
+          "<tr><td><strong>Total PayPal fees</strong></td><td><strong style='color:#b91c1c;'>" + money(total) + "</strong></td><td>" + pct(total, amt) + "</td><td>Fixed fee included</td></tr>" +
+          "<tr><td><strong>You keep</strong></td><td><strong style='color:#047857;'>" + money(net) + "</strong></td><td>" + pct(net, amt) + "</td><td>Before your own bank or withdrawal fees</td></tr>";
+
+        sumEl.innerHTML = amt > 0
+          ? "To net <strong>" + money(amt) + "</strong> after these fees, invoice <strong>" + money(rev) + "</strong> (an extra " + money(rev - amt) + " to cover them)."
+          : "Enter an invoice amount above to see the reverse invoice total.";
+      }
+
+      [amtEl, typeEl, fxEl].forEach(function (el) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
