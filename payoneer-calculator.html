@@ -22,6 +22,9 @@
     #pc-out td:first-child{font-weight:600}
     #pc-out td:not(:first-child)::before{content:attr(data-label) ": ";color:#64748b;font-weight:400}
   }
+  @media (min-width: 561px){
+    .fc-form .field.pc-wide{flex:1 1 100%}
+  }
   </style>
 </head>
 <body>
@@ -68,13 +71,14 @@
             <option value="paypal">PayPal, US (up to 3.99% + $0.49)</option>
             <option value="marketplace">Marketplace payout (varies)</option>
           </select></div>
-        <div class="field"><label for="pc-withdraw">Then you withdraw to your bank</label>
+        <div class="field pc-wide"><label for="pc-withdraw">Then you withdraw to your bank</label>
           <select id="pc-withdraw">
             <option value="same">Same country, local currency ($1.50)</option>
             <option value="localw">Local currency, no conversion (1.2% to 4%)</option>
             <option value="convert">Other currency, with conversion (1.2% to 4%)</option>
             <option value="none">Keep in Payoneer balance (free)</option>
-          </select></div>
+          </select>
+          <p style="font-size:.85rem;color:#475569;margin:6px 0 0">The $1.50 same-country rate applies in supported countries only.</p></div>
       </div>
 
       <div class="table-wrap pc-wrap"><table class="fc-table" id="pc-out">
@@ -107,8 +111,8 @@
           <tr><td>Payer uses an EU or UK bank account</td><td>1%</td></tr>
           <tr><td>Payer uses a credit card, or PayPal in the US</td><td>Up to 3.99% + $0.49 or equivalent</td></tr>
           <tr><td>Marketplace and platform payouts</td><td>Varies by marketplace, so not calculated here</td></tr>
-          <tr><td>Withdraw to a bank in the same country, in local currency</td><td>$1.50, for example USA to USA in USD</td></tr>
-          <tr><td>Withdraw in the recipient bank's local currency, no conversion</td><td>1.2% to 4%. In some countries a minimum of up to $20 applies</td></tr>
+          <tr><td>Withdraw to a bank in the same country, in local currency</td><td>$1.50 in supported countries, for example USA to USA in USD. In some countries a minimum fee of up to $20 or equivalent applies</td></tr>
+          <tr><td>Withdraw in the recipient bank's local currency, no conversion</td><td>1.2% to 4%</td></tr>
           <tr><td>Withdraw in another currency, with conversion</td><td>1.2% to 4%</td></tr>
           <tr><td>Move money between your Payoneer balances</td><td>0.50%</td></tr>
           <tr><td>Payoneer card, purchase without conversion</td><td>Up to 1.8%, free where the merchant country matches the card's issuing country</td></tr>
@@ -140,7 +144,7 @@
       <h2>How to keep more of a Payoneer payment</h2>
       <ul>
         <li>Ask clients to pay by bank transfer, ACH or an EU or UK bank account rather than by card. The card route can cost 3.99% + $0.49 against 1%.</li>
-        <li>Withdraw in the currency of the bank account you are paying into where you can. Same-country local-currency withdrawals are $1.50 instead of a percentage.</li>
+        <li>Withdraw in the currency of the bank account you are paying into where you can. Same-country local-currency withdrawals in supported countries are $1.50 instead of a percentage.</li>
         <li>Withdraw less often. The percentage fee applies to each withdrawal, not to the balance.</li>
         <li>Compare before you choose a provider. Our <a href="calculator.html">client payment fee calculator</a> puts Wise, PayPal and Payoneer side by side on the same invoice.</li>
       </ul>
@@ -225,6 +229,9 @@
       tb.appendChild(row("Total cost", range(feeMin, feeMax), pctText));
 
       note.textContent = "Rates checked December 10, 2026 against Payoneer's pricing page. Card and PayPal receipts are shown at Payoneer's published maximum of 3.99% + $0.49, so your real fee can be lower. Exchange rates, bank fees and marketplace fees are not included.";
+      if(route === "localw" || route === "convert"){
+        note.textContent += " In some countries Payoneer applies a minimum withdrawal fee of up to $20, so on a small amount the real cost can be higher than the 1.2% to 4% range shown.";
+      }
     }
     ["pc-amount","pc-receive","pc-withdraw"].forEach(function(id){
       $(id).addEventListener("input", run);
