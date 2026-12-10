@@ -111,8 +111,8 @@
           <tr><td>Payer uses an EU or UK bank account</td><td>1%</td></tr>
           <tr><td>Payer uses a credit card, or PayPal in the US</td><td>Up to 3.99% + $0.49 or equivalent</td></tr>
           <tr><td>Marketplace and platform payouts</td><td>Varies by marketplace, so not calculated here</td></tr>
-          <tr><td>Withdraw to a bank in the same country, in local currency</td><td>$1.50 in supported countries, for example USA to USA in USD. In some countries a minimum fee of up to $20 or equivalent applies</td></tr>
-          <tr><td>Withdraw in the recipient bank's local currency, no conversion</td><td>1.2% to 4%</td></tr>
+          <tr><td>Withdraw to a bank in the same country, in local currency</td><td>$1.50 in supported countries, for example USA to USA in USD</td></tr>
+          <tr><td>Withdraw in the recipient bank's local currency, no conversion</td><td>1.2% to 4%. In some countries a minimum fee of up to $20 or equivalent applies</td></tr>
           <tr><td>Withdraw in another currency, with conversion</td><td>1.2% to 4%</td></tr>
           <tr><td>Move money between your Payoneer balances</td><td>0.50%</td></tr>
           <tr><td>Payoneer card, purchase without conversion</td><td>Up to 1.8%, free where the merchant country matches the card's issuing country</td></tr>
@@ -229,7 +229,7 @@
       tb.appendChild(row("Total cost", range(feeMin, feeMax), pctText));
 
       note.textContent = "Rates checked December 10, 2026 against Payoneer's pricing page. Card and PayPal receipts are shown at Payoneer's published maximum of 3.99% + $0.49, so your real fee can be lower. Exchange rates, bank fees and marketplace fees are not included.";
-      if(route === "localw" || route === "convert"){
+      if(route === "localw"){
         note.textContent += " In some countries Payoneer applies a minimum withdrawal fee of up to $20, so on a small amount the real cost can be higher than the 1.2% to 4% range shown.";
       }
     }
