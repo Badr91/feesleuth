@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Invoice to Net Income Calculator (2026) | FeeSleuth</title>
+  <meta name="description" content="Work out what a freelance invoice is worth after payment processing fees, a tax reserve you set yourself and fixed business costs, and the invoice needed to hit a target take-home.">
+  <link rel="canonical" href="https://feesleuth.com/net-income-calculator.html">
+  <meta property="og:title" content="Freelance Invoice to Net Income Calculator | FeeSleuth">
+  <meta property="og:description" content="Invoice to take-home after processing fees, your own reserve and fixed costs, plus the reverse invoice for a target payout.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://feesleuth.com/net-income-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
+  <link rel="stylesheet" href="assets/feesleuth-fixes.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FeeSleuth Freelance Invoice to Net Income Calculator",
+    "url": "https://feesleuth.com/net-income-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Calculate freelance take-home pay from an invoice after payment processing fees, a tax reserve the user sets, and fixed business costs, plus the reverse invoice needed for a target take-home."
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6JMF1KPPQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6JMF1KPPQS');
+  </script>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Reader Disclosure:</strong> FeeSleuth is reader-supported. Partner links (<code>/go/...</code>) may earn us a commission at no extra cost to you. <a href="disclosure.html">Full disclosure</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FS</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="bank-calculator.html">Bank Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="eyebrow">Updated 12 December 2026 · Invoice to take-home</span>
+      <h1 style="margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.025em;">Freelance Invoice to Net Income Calculator</h1>
+      <p style="color:var(--ink-muted);max-width:740px;margin:0 0 24px;">See what an invoice is worth once the payment fee, the reserve you set aside and your fixed business costs are taken out, and the invoice a target take-home actually needs.</p>
+      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 12 December 2026</span><span>Sources: none needed for the arithmetic. The two fee presets come from our Stripe and PayPal calculators, checked 10 December 2026.</span></div>
+
+      <div class="calc-box">
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="ni-invoice">Invoice amount ($ USD)</label>
+            <input type="number" id="ni-invoice" value="2000" min="0" step="100">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ni-fee">Payment fee (% of invoice)</label>
+            <input type="number" id="ni-fee" value="0" min="0" max="100" step="0.1">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ni-fixed">Fixed fee per payment ($)</label>
+            <input type="number" id="ni-fixed" value="0" min="0" step="0.1">
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="ni-reserve">Your reserve (% of what is left after the fee)</label>
+            <input type="number" id="ni-reserve" value="0" min="0" max="99" step="5">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ni-costs">Fixed business costs for the period ($)</label>
+            <input type="number" id="ni-costs" value="0" min="0" step="50">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ni-target">Target take-home, for the reverse ($)</label>
+            <input type="number" id="ni-target" value="1500" min="0" step="100">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;">
+          <span style="font-size:0.86rem;color:var(--ink-soft);">Fill the fee from a checked rate:</span>
+          <button class="btn btn-outline btn-sm" type="button" id="ni-preset-stripe">Stripe US card: 2.9% + $0.30</button>
+          <button class="btn btn-outline btn-sm" type="button" id="ni-preset-paypal">PayPal standard: 2.99% + $0.49</button>
+          <button class="btn btn-outline btn-sm" type="button" id="ni-preset-clear">No fee</button>
+        </div>
+
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="ni-results"></tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:10px 0 0;">
+          The reserve is your number, not ours. FeeSleuth does not publish a "typical" tax rate, because it depends on your country, your entity and your income, and a percentage here would be a guess dressed up as advice. Set it to 0 to see the figures before tax.
+        </p>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;">
+          The two presets copy rates we publish on our own calculators: 2.9% + $0.30 for a US domestic Stripe card, from <a href="stripe-fee-calculator.html">the Stripe fee calculator</a> (checked 10 December 2026, source stripe.com/pricing), and 2.99% + $0.49 for a standard commercial PayPal payment, from <a href="paypal-international-fee-calculator.html">the PayPal calculator</a> (checked 10 December 2026, source paypal.com). They are starting points: your account, country and payment route can change the real rate, so check your provider's own pricing before you quote.
+        </p>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;">
+          Not modelled here: currency conversion spreads, cross-border add-ons, chargebacks and refunds. The <a href="paypal-international-fee-calculator.html">PayPal</a> and <a href="stripe-fee-calculator.html">Stripe</a> calculators cover those, and this page deliberately does not guess at them.
+        </p>
+
+        <div class="calc-cta-strip">
+          <h3>Keep the invoice and the books in one place</h3>
+          <p>Invoicing software with recurring invoices, reminders and bank sync:</p>
+          <div class="calc-cta-buttons">
+            <a class="btn btn-primary btn-sm" href="/go/freshbooks" rel="sponsored nofollow noopener" target="_blank">Invoicing: FreshBooks →</a>
+            <a class="btn btn-outline btn-sm" href="/go/wave" rel="sponsored nofollow noopener" target="_blank">Free option: Wave →</a>
+            <a class="btn btn-outline btn-sm" href="bank-calculator.html">Business banking fees →</a>
+          </div>
+          <p class="calc-cta-disclosure">Disclosure: Partner links (<code>/go/...</code>) may earn FeeSleuth a commission at no extra cost to you. <a href="disclosure.html">Full disclosure</a>.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;">
+        <h2>Related Fee Calculators</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-meta">Rate Math</div>
+            <h3>Hourly Rate to Salary</h3>
+            <p>Turn an hourly rate into annual income with unpaid admin time, and back from a salary target.</p>
+            <div class="card-footer"><a href="hourly-rate-to-salary-calculator.html">Open Calculator →</a></div>
+          </article>
+          <article class="card">
+            <div class="card-meta">Payment Fees</div>
+            <h3>Client Payment Fee Calculator</h3>
+            <p>Compare published percentage fees for bank transfer, card and wire on the same invoice.</p>
+            <div class="card-footer"><a href="calculator.html">Open Calculator →</a></div>
+          </article>
+          <article class="card">
+            <div class="card-meta">Cross-Border Fees</div>
+            <h3>PayPal International Fee Calculator</h3>
+            <p>PayPal's base rate, the 1.5% cross-border fee and the currency conversion spread on an overseas invoice.</p>
+            <div class="card-footer"><a href="paypal-international-fee-calculator.html">Open Calculator →</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="fee-changes.html">Fee Changes</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span>
+        <span>Educational content only, not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // --- calc-core-start ---
+    function fsInvoiceModel(i) {
+      var inv = fsNum(i.invoice), fee = fsNum(i.feePct) / 100, fixed = fsNum(i.fixed),
+          reserve = fsNum(i.reservePct) / 100, costs = fsNum(i.costs), target = fsNum(i.target);
+      var processing = inv > 0 ? inv * fee + fixed : 0;
+      var afterProcessing = inv - processing;
+      var reserveAmt = afterProcessing * reserve;
+      var takeHome = afterProcessing - reserveAmt - costs;
+      var totalDeductions = processing + reserveAmt + costs;
+      var dedPct = inv > 0 ? totalDeductions / inv : 0;
+      var neededAfterProcessing = (1 - reserve) > 0 ? (target + costs) / (1 - reserve) : 0;
+      var neededInvoice = (1 - fee) > 0 ? (neededAfterProcessing + fixed) / (1 - fee) : 0;
+      return {
+        processing: processing, afterProcessing: afterProcessing, reserveAmt: reserveAmt,
+        takeHome: takeHome, totalDeductions: totalDeductions, dedPct: dedPct,
+        neededInvoice: neededInvoice
+      };
+    }
+    function fsNum(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+    // --- calc-core-end ---
+
+    (function () {
+      var ids = ["ni-invoice", "ni-fee", "ni-fixed", "ni-reserve", "ni-costs", "ni-target"];
+      var bodyEl = document.getElementById("ni-results");
+
+      function money(n) {
+        var sign = n < 0 ? "-" : "";
+        return sign + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function pct(n) { return (n * 100).toFixed(2) + "%"; }
+
+      function render() {
+        var m = fsInvoiceModel({
+          invoice: document.getElementById("ni-invoice").value,
+          feePct: document.getElementById("ni-fee").value,
+          fixed: document.getElementById("ni-fixed").value,
+          reservePct: document.getElementById("ni-reserve").value,
+          costs: document.getElementById("ni-costs").value,
+          target: document.getElementById("ni-target").value
+        });
+
+        var rows = [
+          ["Invoice amount", money(fsNum(document.getElementById("ni-invoice").value))],
+          ["Payment processing fee", "-" + money(m.processing)],
+          ["After the payment fee", money(m.afterProcessing)],
+          ["Your reserve at the percentage above", "-" + money(m.reserveAmt)],
+          ["Fixed business costs", "-" + money(m.costs)],
+          ["Take-home", money(m.takeHome)],
+          ["Total deductions (share of the invoice)", money(m.totalDeductions) + " (" + pct(m.dedPct) + ")"],
+          ["Invoice needed to take home the target", m.neededInvoice > 0 ? money(m.neededInvoice) : "—"]
+        ];
+
+        bodyEl.innerHTML = rows.map(function (r) {
+          return "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td></tr>";
+        }).join("");
+      }
+
+      function preset(feePct, fixed) {
+        document.getElementById("ni-fee").value = feePct;
+        document.getElementById("ni-fixed").value = fixed;
+        render();
+      }
+      document.getElementById("ni-preset-stripe").addEventListener("click", function () { preset("2.9", "0.30"); });
+      document.getElementById("ni-preset-paypal").addEventListener("click", function () { preset("2.99", "0.49"); });
+      document.getElementById("ni-preset-clear").addEventListener("click", function () { preset("0", "0"); });
+
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
