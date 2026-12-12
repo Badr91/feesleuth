@@ -36,6 +36,16 @@
     gtag('js', new Date());
     gtag('config', 'G-6JMF1KPPQS');
   </script>
+  <style>
+    .fs-rows { border-top: 1px solid var(--border); margin-top: 4px; }
+    .fs-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .fs-row span { color: var(--ink-muted); }
+    .fs-row strong { text-align: right; white-space: nowrap; }
+    @media (max-width: 560px) {
+      .fs-row { flex-direction: column; gap: 3px; }
+      .fs-row strong { text-align: left; }
+    }
+  </style>
 </head>
 <body>
   <div class="disclosure-bar">
@@ -106,17 +116,7 @@
           <button class="btn btn-outline btn-sm" type="button" id="ni-preset-clear">No fee</button>
         </div>
 
-        <div class="table-wrap" style="margin-top:0;">
-          <table>
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody id="ni-results"></tbody>
-          </table>
-        </div>
+<div class="fs-rows" id="ni-results"></div>
 
         <p style="font-size:0.84rem;color:var(--ink-soft);margin:10px 0 0;">
           The reserve is your number, not ours. FeeSleuth does not publish a "typical" tax rate, because it depends on your country, your entity and your income, and a percentage here would be a guess dressed up as advice. Set it to 0 to see the figures before tax.
@@ -230,7 +230,7 @@
         ];
 
         bodyEl.innerHTML = rows.map(function (r) {
-          return "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td></tr>";
+          return '<div class="fs-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
         }).join("");
       }
 
