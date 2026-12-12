@@ -36,6 +36,16 @@
     gtag('js', new Date());
     gtag('config', 'G-6JMF1KPPQS');
   </script>
+  <style>
+    .fs-rows { border-top: 1px solid var(--border); margin-top: 4px; }
+    .fs-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .fs-row span { color: var(--ink-muted); }
+    .fs-row strong { text-align: right; white-space: nowrap; }
+    @media (max-width: 560px) {
+      .fs-row { flex-direction: column; gap: 3px; }
+      .fs-row strong { text-align: left; }
+    }
+  </style>
 </head>
 <body>
   <div class="disclosure-bar">
@@ -99,17 +109,7 @@
           </div>
         </div>
 
-        <div class="table-wrap" style="margin-top:0;">
-          <table>
-            <thead>
-              <tr>
-                <th>Measure</th>
-                <th>Result</th>
-              </tr>
-            </thead>
-            <tbody id="hs-results"></tbody>
-          </table>
-        </div>
+<div class="fs-rows" id="hs-results"></div>
 
         <p style="font-size:0.84rem;color:var(--ink-soft);margin:10px 0 0;">
           The reserve is a number you choose, not a rate we publish. What you set aside for tax, retirement or a slow quarter depends on your country, your entity and your income, and FeeSleuth does not model any of that. Put 0 if you want the gross figures only.
@@ -227,10 +227,10 @@
         var revNet = m.rateForTargetNet > 0 ? money(m.rateForTargetNet) + " per hour" : "—";
 
         bodyEl.innerHTML = rows.map(function (r) {
-          return "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td></tr>";
+          return '<div class="fs-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
         }).join("") +
-          "<tr><td>Hourly rate needed to gross the salary target</td><td><strong>" + revGross + "</strong></td></tr>" +
-          "<tr><td>Hourly rate needed to keep the salary target after your reserve</td><td><strong>" + revNet + "</strong></td></tr>";
+          '<div class="fs-row"><span>Hourly rate needed to gross the salary target</span><strong>' + revGross + '</strong></div>' +
+          '<div class="fs-row"><span>Hourly rate needed to keep the salary target after your reserve</span><strong>' + revNet + '</strong></div>';
       }
 
       ids.forEach(function (id) {
