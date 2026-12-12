@@ -122,11 +122,11 @@
           </div>
         </div>
 
-        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin:2px 0 10px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin:0 0 10px;">
           <input type="checkbox" id="st-fx" style="width:18px;height:18px;accent-color:#059669;">
           <span>Currency conversion is required (+1.0% on Stripe's US page)</span>
         </label>
-        <label id="st-manual-wrap" style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin:0 0 18px;">
+        <label id="st-manual-wrap" style="display:flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin:0 0 18px;">
           <input type="checkbox" id="st-manual" style="width:18px;height:18px;accent-color:#059669;">
           <span>Card number was entered by hand (+0.5% on Stripe's US page)</span>
         </label>
@@ -200,7 +200,7 @@
       // AU: stripe.com/au/pricing  (1.65% + A$0.30 domestic cards, 3.5% + A$0.30 international cards)
       var MARKETS = {
         US: {
-          cur: "USD", label: "the US page", url: "https://stripe.com/payments/pricing",
+          cur: "USD", label: "the US", url: "https://stripe.com/payments/pricing",
           origins: [
             { id: "dom", label: "Domestic US card: 2.9% + $0.30", rate: 0.029, fixed: 0.30 },
             { id: "intl", label: "International card: 2.9% + 1.5% + $0.30", rate: 0.044, fixed: 0.30 }
@@ -209,7 +209,7 @@
           note: "The US page also lists +0.5% when a card number is entered by hand and +1% when currency conversion is required. ACH Direct Debit is 0.8%, capped at $5.00."
         },
         UK: {
-          cur: "GBP", label: "the UK page", url: "https://stripe.com/gb/pricing",
+          cur: "GBP", label: "the UK", url: "https://stripe.com/gb/pricing",
           origins: [
             { id: "eea", label: "UK or EEA card: 1.4% + £0.10", rate: 0.014, fixed: 0.10 },
             { id: "other", label: "Card from anywhere else: 2.9% + £0.10", rate: 0.029, fixed: 0.10 }
@@ -218,7 +218,7 @@
           note: "Stripe prices UK accounts in pounds, and the UK page gives one rate for UK and EEA cards and a higher one for cards from anywhere else. It does not publish the +0.5% manual-entry or +1% conversion add-ons that the US page lists, so those are not modelled here."
         },
         IE: {
-          cur: "EUR", label: "the Ireland page", url: "https://stripe.com/ie/pricing",
+          cur: "EUR", label: "Ireland", url: "https://stripe.com/ie/pricing",
           origins: [
             { id: "eea", label: "EEA or UK card: 1.4% + €0.10", rate: 0.014, fixed: 0.10 },
             { id: "other", label: "Card from anywhere else: 2.9% + €0.10", rate: 0.029, fixed: 0.10 }
@@ -227,7 +227,7 @@
           note: "This uses Stripe's Ireland page, which is its euro schedule. Other euro-area countries publish their own pages and can differ: check yours and use Custom if it does."
         },
         AU: {
-          cur: "AUD", label: "the Australia page", url: "https://stripe.com/au/pricing",
+          cur: "AUD", label: "Australia", url: "https://stripe.com/au/pricing",
           origins: [
             { id: "dom", label: "Domestic Australian card: 1.65% + A$0.30", rate: 0.0165, fixed: 0.30 },
             { id: "intl", label: "International card: 3.5% + A$0.30", rate: 0.035, fixed: 0.30 }
