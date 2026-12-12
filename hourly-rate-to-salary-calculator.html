@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hourly Rate to Annual Salary Calculator (2026) | FeeSleuth</title>
+  <meta name="description" content="Convert an hourly rate into annual, monthly and weekly income, adjust for unpaid admin time and a reserve you set, and work backwards from a salary target to the hourly rate you need.">
+  <link rel="canonical" href="https://feesleuth.com/hourly-rate-to-salary-calculator.html">
+  <meta property="og:title" content="Hourly Rate to Annual Salary Calculator | FeeSleuth">
+  <meta property="og:description" content="Hourly rate to yearly income, with billable hours, unpaid admin time and your own reserve, plus the hourly rate a salary target needs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://feesleuth.com/hourly-rate-to-salary-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/extra.css">
+  <link rel="stylesheet" href="assets/feesleuth-fixes.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FeeSleuth Hourly Rate to Salary Calculator",
+    "url": "https://feesleuth.com/hourly-rate-to-salary-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Convert an hourly rate to annual, monthly and weekly income, including unpaid admin time and a reserve, and reverse a salary target into the hourly rate required."
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6JMF1KPPQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6JMF1KPPQS');
+  </script>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Reader Disclosure:</strong> FeeSleuth is reader-supported. Partner links (<code>/go/...</code>) may earn us a commission at no extra cost to you. <a href="disclosure.html">Full disclosure</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FS</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="calculator.html">Fee Calculator</a>
+        <a href="bank-calculator.html">Bank Calculator</a>
+        <a href="tools.html">Tools</a>
+        <a href="methodology.html">How We Check Prices</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="eyebrow">Updated 12 December 2026 · Freelance rate arithmetic</span>
+      <h1 style="margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.025em;">Hourly Rate to Annual Salary Calculator</h1>
+      <p style="color:var(--ink-muted);max-width:740px;margin:0 0 24px;">Turn an hourly rate into annual, monthly and weekly income, allow for the hours you cannot bill, and see the hourly rate a salary target actually needs.</p>
+      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 12 December 2026</span><span>Sources: none needed. This page is arithmetic on the numbers you enter.</span></div>
+
+      <div class="calc-box">
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="hs-rate">Your hourly rate ($)</label>
+            <input type="number" id="hs-rate" value="50" min="0" step="5">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="hs-hours">Billable hours per week</label>
+            <input type="number" id="hs-hours" value="25" min="0" step="1">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="hs-weeks">Weeks worked per year</label>
+            <input type="number" id="hs-weeks" value="46" min="0" max="52" step="1">
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="hs-admin">Unpaid admin time (% of billable hours)</label>
+            <input type="number" id="hs-admin" value="20" min="0" step="5">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="hs-reserve">Your reserve (% of gross)</label>
+            <input type="number" id="hs-reserve" value="0" min="0" max="99" step="5">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="hs-target">Salary target to work backwards from ($ per year)</label>
+            <input type="number" id="hs-target" value="80000" min="0" step="1000">
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="hs-results"></tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:10px 0 0;">
+          The reserve is a number you choose, not a rate we publish. What you set aside for tax, retirement or a slow quarter depends on your country, your entity and your income, and FeeSleuth does not model any of that. Put 0 if you want the gross figures only.
+        </p>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;">
+          Unpaid admin time is time you work but cannot bill: quoting, invoicing, chasing late payments, learning. The effective hourly rate below divides your annual income by all the hours you work, billable and unpaid, so it is the honest comparison against a salaried job.
+        </p>
+
+        <div class="calc-cta-strip">
+          <h3>Turn the rate into an invoice</h3>
+          <p>Once you know the hourly rate, check what the invoice is actually worth after payment fees:</p>
+          <div class="calc-cta-buttons">
+            <a class="btn btn-primary btn-sm" href="net-income-calculator.html">Invoice to net income →</a>
+            <a class="btn btn-outline btn-sm" href="/go/freshbooks" rel="sponsored nofollow noopener" target="_blank">Invoicing: FreshBooks →</a>
+            <a class="btn btn-outline btn-sm" href="calculator.html">Compare payment fees →</a>
+          </div>
+          <p class="calc-cta-disclosure">Disclosure: Partner links (<code>/go/...</code>) may earn FeeSleuth a commission at no extra cost to you. <a href="disclosure.html">Full disclosure</a>.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;">
+        <h2>Related Fee Calculators</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-meta">Invoice Math</div>
+            <h3>Freelance Invoice to Net Income</h3>
+            <p>What an invoice is worth after processing fees, your own tax reserve and fixed business costs, plus the invoice a target take-home needs.</p>
+            <div class="card-footer"><a href="net-income-calculator.html">Open Calculator →</a></div>
+          </article>
+          <article class="card">
+            <div class="card-meta">Payment Fees</div>
+            <h3>Client Payment Fee Calculator</h3>
+            <p>Compare the published percentage fees for bank transfer, card and wire on the same invoice.</p>
+            <div class="card-footer"><a href="calculator.html">Open Calculator →</a></div>
+          </article>
+          <article class="card">
+            <div class="card-meta">Marketplace Fees</div>
+            <h3>Upwork Fee Calculator</h3>
+            <p>Upwork's freelancer service fee and each withdrawal method, with the reverse quote target.</p>
+            <div class="card-footer"><a href="upwork-fee-calculator.html">Open Calculator →</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FeeSleuth · <a href="index.html">Home</a> · <a href="calculator.html">Fee Calculator</a> · <a href="methodology.html">How We Check Prices</a> · <a href="about.html">About</a> · <a href="disclosure.html">Disclosure</a> · <a href="fee-changes.html">Fee Changes</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span>
+        <span>Educational content only, not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // --- calc-core-start ---
+    function fsHourlyModel(i) {
+      var rate = fsNum(i.rate), bh = fsNum(i.billableHours), wk = fsNum(i.weeks),
+          admin = fsNum(i.adminPct) / 100, reserve = fsNum(i.reservePct) / 100, target = fsNum(i.target);
+      var billableYear = bh * wk;
+      var totalHours = billableYear * (1 + admin);
+      var gross = rate * billableYear;
+      var monthly = gross / 12;
+      var weekly = wk > 0 ? gross / wk : 0;
+      var effective = totalHours > 0 ? gross / totalHours : 0;
+      var reserveAmt = gross * reserve;
+      var after = gross - reserveAmt;
+      var rateForTargetGross = billableYear > 0 ? target / billableYear : 0;
+      var rateForTargetNet = (billableYear > 0 && (1 - reserve) > 0) ? target / (1 - reserve) / billableYear : 0;
+      return {
+        billableYear: billableYear, totalHours: totalHours, gross: gross, monthly: monthly,
+        weekly: weekly, effective: effective, reserveAmt: reserveAmt, after: after,
+        rateForTargetGross: rateForTargetGross, rateForTargetNet: rateForTargetNet
+      };
+    }
+    function fsNum(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+    // --- calc-core-end ---
+
+    (function () {
+      var ids = ["hs-rate", "hs-hours", "hs-weeks", "hs-admin", "hs-reserve", "hs-target"];
+      var bodyEl = document.getElementById("hs-results");
+
+      function money(n) {
+        var sign = n < 0 ? "-" : "";
+        return sign + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function num(n, d) {
+        return n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+
+      function render() {
+        var m = fsHourlyModel({
+          rate: document.getElementById("hs-rate").value,
+          billableHours: document.getElementById("hs-hours").value,
+          weeks: document.getElementById("hs-weeks").value,
+          adminPct: document.getElementById("hs-admin").value,
+          reservePct: document.getElementById("hs-reserve").value,
+          target: document.getElementById("hs-target").value
+        });
+
+        var rows = [
+          ["Billable hours per year (hours a week × weeks)", num(m.billableYear, 0) + " hours"],
+          ["Hours worked per year, including unpaid admin time", num(m.totalHours, 0) + " hours"],
+          ["Gross annual income", money(m.gross)],
+          ["Average monthly income", money(m.monthly)],
+          ["Average weekly income", money(m.weekly)],
+          ["Effective hourly rate (gross ÷ all hours worked)", money(m.effective)],
+          ["Your reserve at the percentage above", money(m.reserveAmt)],
+          ["Annual income after the reserve", money(m.after)]
+        ];
+
+        var revGross = m.rateForTargetGross > 0 ? money(m.rateForTargetGross) + " per hour" : "—";
+        var revNet = m.rateForTargetNet > 0 ? money(m.rateForTargetNet) + " per hour" : "—";
+
+        bodyEl.innerHTML = rows.map(function (r) {
+          return "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td></tr>";
+        }).join("") +
+          "<tr><td>Hourly rate needed to gross the salary target</td><td><strong>" + revGross + "</strong></td></tr>" +
+          "<tr><td>Hourly rate needed to keep the salary target after your reserve</td><td><strong>" + revNet + "</strong></td></tr>";
+      }
+
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
