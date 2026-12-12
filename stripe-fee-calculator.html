@@ -28,6 +28,20 @@
     "description": "Free Stripe fee calculator covering US domestic cards, international cards, currency conversion, Stripe Invoicing, and ACH Direct Debit."
   }
   </script>
+  <style>
+    .fs-rows { border-top: 1px solid var(--border); margin-top: 4px; }
+    .fs-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .fs-row span { color: var(--ink-muted); }
+    .fs-row span small { display: block; font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px; }
+    .fs-row strong { text-align: right; white-space: nowrap; }
+    .fs-row.is-total strong { color: #b91c1c; }
+    .fs-row.is-net strong { color: #047857; }
+    .fs-block-title { margin: 22px 0 0; font-size: 1.02rem; }
+    @media (max-width: 560px) {
+      .fs-row { flex-direction: column; gap: 3px; }
+      .fs-row strong { text-align: left; }
+    }
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6JMF1KPPQS"></script>
   <script>
@@ -63,58 +77,70 @@
 
   <main class="section">
     <div class="container">
-      <span class="eyebrow">Updated 10 December 2026 · US &amp; International Stripe Math</span>
+      <span class="eyebrow">Updated 12 December 2026 · US, UK, EU &amp; AU Stripe Math</span>
       <h1 style="margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.025em;">Stripe Fee Calculator (Card, International &amp; ACH)</h1>
       <p style="color:var(--ink-muted);max-width:740px;margin:0 0 24px;">Compare Stripe’s card processing fees against Stripe ACH Direct Debit (capped at $5.00), and see the exact amount to charge if you pass fees along.</p>
-      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 10 December 2026</span><span>Sources: stripe.com/pricing and stripe.com/pricing/local-payment-methods</span></div>
+      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 12 December 2026</span><span>Sources: stripe.com/payments/pricing, stripe.com/gb/pricing, stripe.com/ie/pricing, stripe.com/au/pricing</span></div>
 
       <div class="calc-box">
         <div class="grid-3" style="margin-bottom:16px;">
           <div class="field" style="margin-bottom:0;">
-            <label for="st-amount">Payment / Invoice Amount ($ USD)</label>
+            <label for="st-amount">Payment / invoice amount</label>
             <input type="number" id="st-amount" value="1500" min="0" step="50">
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="st-region">Card Origin</label>
-            <select id="st-region">
-              <option value="us" selected>Domestic US Card (2.9% + $0.30)</option>
-              <option value="intl">International Card (+1.5% cross-border)</option>
+            <label for="st-market">Your Stripe account country</label>
+            <select id="st-market">
+              <option value="US" selected>United States</option>
+              <option value="UK">United Kingdom</option>
+              <option value="IE">Ireland (Stripe EU)</option>
+              <option value="AU">Australia</option>
+              <option value="custom">Custom: my own rate</option>
             </select>
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="st-invoicing">Stripe Invoicing Add-on</label>
-            <select id="st-invoicing">
-              <option value="0" selected>Checkout / Payment Link ($0 extra)</option>
-              <option value="0.004">Stripe Invoicing Starter (+0.4%)</option>
-            </select>
+            <label for="st-region">Card origin</label>
+            <select id="st-region"></select>
           </div>
         </div>
 
-        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin-bottom:20px;">
-          <input type="checkbox" id="st-fx" style="width:18px;height:18px;accent-color:#059669;">
-          <span>Include Stripe currency conversion (+1.0% when converting foreign currency)</span>
-        </label>
-
-        <div class="table-wrap" style="margin-top:0;">
-          <table>
-            <thead>
-              <tr>
-                <th>Payment Option</th>
-                <th>Estimated Fee</th>
-                <th>Effective Rate</th>
-                <th>You Keep</th>
-                <th>To Net Full Amount, Charge</th>
-              </tr>
-            </thead>
-            <tbody id="st-results"></tbody>
-          </table>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="st-invoicing">Stripe Invoicing add-on</label>
+            <select id="st-invoicing">
+              <option value="0" selected>Checkout / Payment Link ($0 extra)</option>
+              <option value="0.004">Stripe Invoicing Starter (+0.4% per paid invoice)</option>
+            </select>
+          </div>
+          <div class="field" id="st-custom-rate-field" style="margin-bottom:0;display:none;">
+            <label for="st-custom-rate">Your card rate (%)</label>
+            <input type="number" id="st-custom-rate" value="2.9" min="0" step="0.01">
+          </div>
+          <div class="field" id="st-custom-fixed-field" style="margin-bottom:0;display:none;">
+            <label for="st-custom-fixed">Fixed fee per charge</label>
+            <input type="number" id="st-custom-fixed" value="0.30" min="0" step="0.01">
+          </div>
         </div>
 
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin:2px 0 10px;">
+          <input type="checkbox" id="st-fx" style="width:18px;height:18px;accent-color:#059669;">
+          <span>Currency conversion is required (+1.0% on Stripe's US page)</span>
+        </label>
+        <label id="st-manual-wrap" style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;cursor:pointer;margin:0 0 18px;">
+          <input type="checkbox" id="st-manual" style="width:18px;height:18px;accent-color:#059669;">
+          <span>Card number was entered by hand (+0.5% on Stripe's US page)</span>
+        </label>
+
+        <h3 class="fs-block-title" id="st-card-title">Card payment</h3>
+        <div class="fs-rows" id="st-card-rows"></div>
+
+        <h3 class="fs-block-title" id="st-ach-title">Stripe ACH Direct Debit (US bank debits)</h3>
+        <div class="fs-rows" id="st-ach-rows"></div>
+
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:10px 0 0;" id="st-source-note"></p>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;" id="st-market-note"></p>
         <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;">
-          Tip: <strong>Stripe ACH Direct Debit (0.8%, capped at $5.00)</strong> costs less than card processing at every invoice size, because cards start at 2.9% + $0.30. The gap widens as the amount grows, and above $625 the ACH cap means the fee stops rising at all.
-        </p>
-        <p style="font-size:0.84rem;color:var(--ink-soft);margin:8px 0 0;">
-          Wise Business is not modelled in this table: its fee depends on the currency pair, and Wise publishes it as "from 0.23%" on wise.com/us/pricing, so any single percentage here would be wrong.
+          ACH is a US product: 0.8% per debit, capped at $5.00 per payment. It only applies to US bank accounts in US dollars, so it is not shown for the other markets. Wise Business is not modelled here either, because its fee depends on the currency pair and Wise publishes it as "from 0.23%" on wise.com/us/pricing, so any single percentage would be wrong.
         </p>
 
         <div class="calc-cta-strip">
@@ -167,44 +193,172 @@
   <script src="assets/app.js"></script>
   <script>
     (function () {
+      // Rates read from Stripe's own pricing pages on 12 December 2026:
+      // US: stripe.com/payments/pricing  (2.9% + $0.30 domestic, +0.5% manually entered, +1.5% international, +1% currency conversion, 0.8% ACH capped at $5)
+      // UK: stripe.com/gb/pricing  (1.4% + £0.10 UK and EEA cards, 2.9% + £0.10 all other cards)
+      // IE: stripe.com/ie/pricing  (1.4% + €0.10 EEA and UK cards, 2.9% + €0.10 all other cards)
+      // AU: stripe.com/au/pricing  (1.65% + A$0.30 domestic cards, 3.5% + A$0.30 international cards)
+      var MARKETS = {
+        US: {
+          cur: "USD", label: "the US page", url: "https://stripe.com/payments/pricing",
+          origins: [
+            { id: "dom", label: "Domestic US card: 2.9% + $0.30", rate: 0.029, fixed: 0.30 },
+            { id: "intl", label: "International card: 2.9% + 1.5% + $0.30", rate: 0.044, fixed: 0.30 }
+          ],
+          hasAch: true, hasManual: true, hasFx: true,
+          note: "The US page also lists +0.5% when a card number is entered by hand and +1% when currency conversion is required. ACH Direct Debit is 0.8%, capped at $5.00."
+        },
+        UK: {
+          cur: "GBP", label: "the UK page", url: "https://stripe.com/gb/pricing",
+          origins: [
+            { id: "eea", label: "UK or EEA card: 1.4% + £0.10", rate: 0.014, fixed: 0.10 },
+            { id: "other", label: "Card from anywhere else: 2.9% + £0.10", rate: 0.029, fixed: 0.10 }
+          ],
+          hasAch: false, hasManual: false, hasFx: false,
+          note: "Stripe prices UK accounts in pounds, and the UK page gives one rate for UK and EEA cards and a higher one for cards from anywhere else. It does not publish the +0.5% manual-entry or +1% conversion add-ons that the US page lists, so those are not modelled here."
+        },
+        IE: {
+          cur: "EUR", label: "the Ireland page", url: "https://stripe.com/ie/pricing",
+          origins: [
+            { id: "eea", label: "EEA or UK card: 1.4% + €0.10", rate: 0.014, fixed: 0.10 },
+            { id: "other", label: "Card from anywhere else: 2.9% + €0.10", rate: 0.029, fixed: 0.10 }
+          ],
+          hasAch: false, hasManual: false, hasFx: false,
+          note: "This uses Stripe's Ireland page, which is its euro schedule. Other euro-area countries publish their own pages and can differ: check yours and use Custom if it does."
+        },
+        AU: {
+          cur: "AUD", label: "the Australia page", url: "https://stripe.com/au/pricing",
+          origins: [
+            { id: "dom", label: "Domestic Australian card: 1.65% + A$0.30", rate: 0.0165, fixed: 0.30 },
+            { id: "intl", label: "International card: 3.5% + A$0.30", rate: 0.035, fixed: 0.30 }
+          ],
+          hasAch: false, hasManual: false, hasFx: false,
+          note: "Stripe's Australia page prices domestic cards at 1.65% and international cards at 3.5%, both with a A$0.30 fixed fee."
+        }
+      };
+      var SYM = { USD: "$", GBP: "£", EUR: "€", AUD: "A$" };
+
       var amtEl = document.getElementById("st-amount");
+      var mktEl = document.getElementById("st-market");
       var regEl = document.getElementById("st-region");
       var invEl = document.getElementById("st-invoicing");
       var fxEl = document.getElementById("st-fx");
-      var bodyEl = document.getElementById("st-results");
+      var manualEl = document.getElementById("st-manual");
+      var manualWrap = document.getElementById("st-manual-wrap");
+      var customRateField = document.getElementById("st-custom-rate-field");
+      var customFixedField = document.getElementById("st-custom-fixed-field");
+      var customRateEl = document.getElementById("st-custom-rate");
+      var customFixedEl = document.getElementById("st-custom-fixed");
+      var cardRows = document.getElementById("st-card-rows");
+      var achRows = document.getElementById("st-ach-rows");
+      var achTitle = document.getElementById("st-ach-title");
+      var cardTitle = document.getElementById("st-card-title");
+      var srcEl = document.getElementById("st-source-note");
+      var mktNoteEl = document.getElementById("st-market-note");
 
-      function money(n) {
-        return "$" + Math.max(0, n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+      function sym() {
+        var m = MARKETS[mktEl.value];
+        return SYM[m ? m.cur : "USD"] || "$";
       }
-      function pct(fee, amt) {
-        if (amt <= 0) return "0.00%";
-        return ((fee / amt) * 100).toFixed(2) + "%";
+      function money(n) {
+        var neg = n < 0;
+        return (neg ? "-" : "") + sym() + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function pctOf(part, whole) { return whole > 0 ? ((part / whole) * 100).toFixed(2) + "%" : "0.00%"; }
+      function row(label, note, value, cls) {
+        return '<div class="fs-row' + (cls ? " " + cls : "") + '"><span>' + label + (note ? "<small>" + note + "</small>" : "") + "</span><strong>" + value + "</strong></div>";
+      }
+
+      function fillOrigins() {
+        var m = MARKETS[mktEl.value];
+        var prev = regEl.value;
+        regEl.innerHTML = "";
+        if (!m) {
+          var o = document.createElement("option");
+          o.value = "custom"; o.textContent = "Custom rate below";
+          regEl.appendChild(o);
+          return;
+        }
+        m.origins.forEach(function (o) {
+          var el = document.createElement("option");
+          el.value = o.id; el.textContent = o.label;
+          if (o.id === prev) el.selected = true;
+          regEl.appendChild(el);
+        });
+      }
+
+      function cardModel() {
+        var m = MARKETS[mktEl.value];
+        if (!m) {
+          return { rate: num(customRateEl.value) / 100, fixed: num(customFixedEl.value), label: "Your rate", fx: 0, manual: 0 };
+        }
+        var o = m.origins.filter(function (x) { return x.id === regEl.value; })[0] || m.origins[0];
+        var fx = (m.hasFx && fxEl.checked) ? 0.01 : 0;
+        var manual = (m.hasManual && manualEl.checked) ? 0.005 : 0;
+        return { rate: o.rate + fx + manual, fixed: o.fixed, label: o.label.split(":")[0], fx: fx, manual: manual };
       }
 
       function render() {
-        var amt = Math.max(0, parseFloat(amtEl.value) || 0);
-        var isIntl = regEl.value === "intl";
-        var invAdd = parseFloat(invEl.value) || 0;
-        var fxAdd = fxEl.checked ? 0.01 : 0;
+        var m = MARKETS[mktEl.value];
+        var amt = Math.max(0, num(amtEl.value));
+        var invAdd = num(invEl.value);
+        customRateField.style.display = m ? "none" : "";
+        customFixedField.style.display = m ? "none" : "";
+        manualWrap.style.display = (m && m.hasManual) ? "" : "none";
+        fxEl.parentElement.style.display = (m && m.hasFx) ? "" : "none";
 
-        var cardRate = 0.029 + (isIntl ? 0.015 : 0) + invAdd + fxAdd;
-        var cardFee = amt > 0 ? amt * cardRate + 0.30 : 0;
-        var cardNet = Math.max(0, amt - cardFee);
-        var cardRev = amt > 0 ? (amt + 0.30) / (1 - cardRate) : 0;
+        if (m) {
+          srcEl.innerHTML = "Source: " + '<a href="' + m.url + '" rel="nofollow noopener" target="_blank">Stripe\'s pricing page for ' + m.label + "</a>, read 12 December 2026.";
+          mktNoteEl.textContent = m.note;
+        } else {
+          srcEl.innerHTML = "Custom mode: the rate and fixed fee are yours, from your own Stripe dashboard. FeeSleuth publishes no number here.";
+          mktNoteEl.textContent = "";
+        }
 
-        var achFee = amt > 0 ? Math.min(amt * 0.008, 5.00) + (amt * invAdd) : 0;
-        var achNet = Math.max(0, amt - achFee);
-        var achRev = amt > 0 ? (amt <= 620 ? amt / (1 - 0.008 - invAdd) : (amt + 5.00) / (1 - invAdd)) : 0;
+        var cm = cardModel();
+        var rate = cm.rate + invAdd;
+        if (rate >= 1) {
+          cardRows.innerHTML = row("These inputs do not work", "A rate of 100% or more cannot be grossed up", "—", "is-total");
+          achRows.innerHTML = "";
+          achTitle.style.display = "none";
+          return;
+        }
+        var fee = amt > 0 ? amt * rate + cm.fixed : 0;
+        var net = amt - fee;
+        var rev = amt > 0 ? (amt + cm.fixed) / (1 - rate) : 0;
+        cardTitle.textContent = "Card payment: " + (m ? cm.label : "custom rate");
+        cardRows.innerHTML =
+          row("Amount", "What the client pays", money(amt)) +
+          row("Stripe card fee", (rate * 100).toFixed(2) + "% of the amount plus " + money(cm.fixed) + " fixed", "-" + money(fee)) +
+          row("Effective rate", pctOf(fee, amt) + " of the amount", pctOf(fee, amt)) +
+          row("You keep", "Before your own bank or payout fees", money(net), "is-net") +
+          row("Charge this to net the full amount", "Gross-up: the fee applies to the whole charge", money(rev));
 
-        bodyEl.innerHTML =
-          "<tr><td><strong>Stripe Card" + (isIntl ? " (International)" : " (US)") + "</strong></td><td>" + money(cardFee) + "</td><td>" + pct(cardFee, amt) + "</td><td><strong>" + money(cardNet) + "</strong></td><td>" + money(cardRev) + "</td></tr>" +
-          "<tr><td><strong>Stripe ACH Direct Debit (US)</strong></td><td>" + money(achFee) + "</td><td>" + pct(achFee, amt) + "</td><td><strong style='color:#047857;'>" + money(achNet) + "</strong></td><td>" + money(achRev) + "</td></tr>";
+        if (m && m.hasAch) {
+          achTitle.style.display = "";
+          var achRate = 0.008 + invAdd;
+          var achFee = amt > 0 ? Math.min(amt * 0.008, 5.00) + amt * invAdd : 0;
+          var achNet = amt - achFee;
+          var achRev = amt > 0 ? ((amt * 0.008 <= 5.00) ? amt / (1 - achRate) : (amt + 5.00) / (1 - invAdd)) : 0;
+          achRows.innerHTML =
+            row("Amount", "Same invoice, paid by US bank debit", money(amt)) +
+            row("ACH fee", "0.8%, capped at $5.00 per payment", "-" + money(achFee)) +
+            row("Effective rate", pctOf(achFee, amt) + " of the amount", pctOf(achFee, amt)) +
+            row("You keep", "The cap is why large invoices cost the same as small ones", money(achNet), "is-net") +
+            row("Charge this to net the full amount", "Gross-up with the cap applied", money(achRev));
+        } else {
+          achTitle.style.display = "none";
+          achRows.innerHTML = "";
+        }
       }
 
-      [amtEl, regEl, invEl, fxEl].forEach(function (el) {
+      mktEl.addEventListener("change", function () { fillOrigins(); render(); });
+      [amtEl, regEl, invEl, fxEl, manualEl, customRateEl, customFixedEl].forEach(function (el) {
         el.addEventListener("input", render);
         el.addEventListener("change", render);
       });
+      fillOrigins();
       render();
     })();
   </script>
