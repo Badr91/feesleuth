@@ -539,4 +539,16 @@ tr:last-child td { border-bottom: none; }
     gap: 14px;
   }
   .nav-links.open { display: flex; }
+
+  /* Tables fit the phone viewport instead of scrolling sideways */
+  table { min-width: 0; }
+  .table-wrap { overflow-x: auto; }
+  th, td {
+    padding: 8px 7px;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  th:first-child, td:first-child { padding-left: 10px; }
+  th:last-child, td:last-child { padding-right: 10px; }
 }
