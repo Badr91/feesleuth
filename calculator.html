@@ -74,7 +74,7 @@
       <div class="table-wrap"><table class="fc-table">
         <thead><tr><th>Provider</th><th>Published rate</th><th>Source (checked November 30, 2026)</th></tr></thead>
         <tbody>
-          <tr><td>Wise Business</td><td>Receiving local bank transfers (non-wire): free after a one-time $31 account details fee. USD wire or SWIFT: $6.11 fixed per payment. Currency conversion is a separate fee shown by Wise.</td><td>wise.com/us/pricing/business/receive</td></tr>
+          <tr><td>Wise Business</td><td>Receiving local bank transfers (non-wire): free after Wise Business's one-time 31 USD account details fee. USD wire or SWIFT: $6.11 fixed per payment. Currency conversion is a separate fee shown by Wise. Checked December 15, 2026.</td><td>wise.com/us/pricing/business/receive</td></tr>
           <tr><td>PayPal (US business)</td><td>Invoice paid by bank (ACH): 1%, capped at $10.00. Invoice paid by standard credit or debit card, Apple Pay or other third-party wallet: 2.99% + fixed fee. Invoice paid with PayPal Checkout, Venmo or Guest Checkout: 3.49% + fixed fee. Fixed fee when you receive US dollars: $0.49 per invoice payment. International commercial and invoice payments: +1.50%. Currency conversion spread: 3.00% typical, 4.00% in some cases.</td><td>paypal.com/us/business/paypal-business-fees (updated by PayPal Nov 4, 2026)</td></tr>
           <tr><td>Payoneer</td><td>Payer using ACH bank debit (US only): 1%. EU or UK bank account: 1%. Credit card: up to 3.99% + $0.49. Receiving account in your local currency: free. Non-local currency account: 1% (minimum $1).</td><td>payoneer.com/pricing</td></tr>
         </tbody>
@@ -110,8 +110,8 @@
       function add(name,fee,notInc){ rows.push([name,fee,notInc]); }
       var pct=function(p){return amt*p/100};
       if(how==="bank"){
-        if(intl){add("Wise Business: bank transfer from an international client",null,"Free only for eligible local (non-wire) receipts in a supported currency, after the one-time $31 account details fee. USD wire or SWIFT is $6.11, see the wire option.");}
-        else{add("Wise Business: local USD bank transfer (non-wire)",0,"Eligible domestic non-wire receipt only, after the one-time $31 account details fee. Conversion fee if you convert.");}
+        if(intl){add("Wise Business: bank transfer from an international client",null,"Free only for eligible local (non-wire) receipts in a supported currency, after Wise Business's one-time 31 USD account details fee. USD wire or SWIFT is $6.11, see the wire option.");}
+        else{add("Wise Business: local USD bank transfer (non-wire)",0,"Eligible domestic non-wire receipt only, after Wise Business's one-time 31 USD account details fee. Conversion fee if you convert.");}
         add("PayPal: invoice paid by bank (ACH)", intl?null:Math.min(pct(1),10), "Available for US ACH invoices only; excludes currency conversion");
         add("Payoneer: payer uses ACH bank debit (US only)",intl?null:pct(1),intl?"Payoneer lists 1% for a payer using US ACH debit or an EU or UK bank account. Add the payer's rail to get a quote; other rails vary.":"Withdrawal and conversion fees not included");
       } else if(how==="card"){
@@ -121,7 +121,7 @@
         add("PayPal: invoice paid with PayPal Checkout, Venmo or Guest Checkout (3.49%)"+(intl?" (international +1.50%)":""),pct(3.49+ex)+0.49,"Includes the $0.49 USD fixed fee; excludes currency conversion");
         add("Payoneer: client pays by card (up to)",pct(3.99)+0.49,"Includes the $0.49 fixed fee");
       } else {
-        add("Wise Business: USD wire or SWIFT",6.11,"$31 one-time account details fee");
+        add("Wise Business: USD wire or SWIFT",6.11,"31 USD one-time account details fee, charged once per account");
         add("PayPal: wire",null,"");
         add("Payoneer: wire",null,"Varies by corridor; not published in one rate");
       }
