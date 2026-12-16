@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stripe Currency Conversion: 1% or 2% (2026) | FeeSleuth</title>
+  <meta name="description" content="Stripe adds 1% when it converts a payment, and a conversion fee starting at 2% when you present prices in a customer's currency. Read December 16, 2026.">
+  <link rel="canonical" href="https://feesleuth.com/guides/stripe-currency-conversion-fee.html">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6JMF1KPPQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6JMF1KPPQS');
+  </script>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <div class="container">
+      <strong>Affiliate Disclosure:</strong> Some links on this page may be affiliate links. If you open an account through them, FeeSleuth may earn a commission at no extra cost to you. <a href="../disclosure.html">Read our full disclosure</a>.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">FS</span>
+        <span>FeeSleuth</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../calculator.html">Fee Calculator</a>
+        <a href="../tools.html">Tools</a>
+        <a href="../fee-changes.html">Fee Changes</a>
+        <a href="../methodology.html">How We Check Prices</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <article>
+    <header class="article-header">
+      <div class="container-narrow">
+        <span class="eyebrow">Payments</span>
+        <h1>Stripe Currency Conversion: the 1% and the 2%</h1>
+        <div class="article-meta">
+          <span>By FeeSleuth Editorial Team</span>
+          <span>Checked December 16, 2026</span>
+          <span>Published-rate review</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="container-narrow">
+<div class="disclosure-box"><strong>Transparency:</strong> This is a review of Stripe's published conversion pricing, not a hands-on merchant account test. Stripe links on this page are plain links. US rates in US dollars. Confirm the rate on your own account before you price work.</div>
+<p>Stripe charges for currency in two different places, and they are easy to confuse. When Stripe converts a payment for you, it adds 1% to the transaction. When you show a customer a price in their own currency, the exchange rate they see already includes a conversion fee starting at 2%. One is a line on your statement, the other is inside the number on their screen.</p>
+<div class="verdict-box">
+<h3>Short version</h3>
+<ul>
+<li>1% is added to a transaction when Stripe has to convert the currency.</li>
+<li>Prices you present in a customer's local currency carry a conversion fee starting at 2%, inside the exchange rate.</li>
+<li>The 1% stacks with the 1.5% international card surcharge when both apply.</li>
+<li>Refunds do not return either cost.</li>
+</ul>
+</div>
+<h2>The two mechanisms</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>What happens</th><th>What Stripe charges</th><th>Where you see it</th></tr>
+</thead>
+<tbody>
+<tr><td>A payment is charged in a currency you do not settle in, and Stripe converts it</td><td>1% of the transaction</td><td>Added to the processing fee</td></tr>
+<tr><td>You present a price in the customer's local currency, so the customer sees a converted amount</td><td>A conversion fee starting at 2%</td><td>Inside the exchange rate the customer is shown</td></tr>
+<tr><td>The card is issued outside your account's country</td><td>1.5%</td><td>Added to the processing fee</td></tr>
+<tr><td>You take a manual card entry</td><td>0.5%</td><td>Added to the processing fee</td></tr>
+</tbody>
+</table>
+</div>
+<p>Stripe lists the first as "+ 1% if currency conversion is required" against its card pricing. On the presentment side its wording is that "your customers are presented with an exchange rate that includes a currency conversion fee starting at 2%".</p>
+<h2>What it costs on a payment</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Charge</th><th>Domestic, no conversion</th><th>Converted, 1%</th><th>Converted on an international card</th></tr>
+</thead>
+<tbody>
+<tr><td>$100</td><td>$3.20</td><td>$4.20</td><td>$5.70</td></tr>
+<tr><td>$500</td><td>$14.80</td><td>$19.80</td><td>$27.30</td></tr>
+<tr><td>$1,000</td><td>$29.30</td><td>$39.30</td><td>$54.30</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each figure includes the 2.9% plus 30 cents base rate. The international column adds the 1.5% card surcharge to the 1% conversion, which is how a $1,000 payment reaches 5.4% of the amount rather than the headline 2.9%. Our <a href="stripe-international-card-fee.html">international card guide</a> works that surcharge out on its own.</p>
+<h2>The 2% is not optional in the way it looks</h2>
+<p>Presenting local prices is a conversion choice you make, not a fee Stripe adds afterwards. If you price only in your settlement currency and let the customer's bank convert, you avoid the presentment conversion fee, but the customer may be charged by their own bank instead, and some customers abandon a checkout that is not in their currency. The 1% on a converted payment is separate from this and applies whenever Stripe does the conversion.</p>
+<h2>Refunds</h2>
+<p>Stripe does not charge for issuing a refund on cards, but the conversion costs from the original payment are not returned. A refunded international payment still costs you the 1% conversion and the 1.5% card surcharge from the sale.</p>
+<p>The <a href="stripe-fee-calculator.html">Stripe fee calculator</a> adds the base rate, the card surcharge and the conversion to a charge.</p>
+<h2>Sources and last check</h2>
+<p>Stripe's conversion rate, presentment conversion fee and card surcharges were read on Stripe's own payments pricing page on December 16, 2026.</p>
+<ul>
+<li><a href="https://stripe.com/payments/pricing">Stripe Payments | Pricing and Fees</a> (+1% currency conversion, conversion fee starting at 2%, +1.5% international cards)</li>
+</ul>
+<div class="disclosure-box"><strong>Disclaimer:</strong> Educational information, not financial, legal or tax advice. Prices and availability can change.</div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 FeeSleuth &middot; <a href="../index.html">Home</a> &middot; <a href="../tools.html">Tools</a> &middot; <a href="../about.html">About</a> &middot; <a href="../disclosure.html">Disclosure</a> &middot; <a href="../fee-changes.html">Fee Changes</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../contact.html">Contact</a></span>
+        <span>Educational content only &mdash; not financial or tax advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
