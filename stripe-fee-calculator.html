@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stripe Fee Calculator (2026): Card, International, FX &amp; ACH | FeeSleuth</title>
-  <meta name="description" content="Calculate Stripe card fees by account country and card origin: US 2.9% + $0.30 domestic with +1.5% international, +0.5% manual entry and +1% conversion add-ons, UK 1.4% + £0.10, Ireland 1.4% + €0.10, Australia 1.65% + A$0.30, plus ACH at 0.8% capped at $5 and reverse invoice totals.">
+  <meta name="description" content="Calculate Stripe card fees by account country and card origin: US 2.9% + $0.30 domestic with +1.5% international, +0.5% manual entry and +1% conversion add-ons, UK 1.5% + £0.20, Ireland 1.5% + €0.25, Australia 1.65% + A$0.30, plus ACH at 0.8% capped at $5 and reverse invoice totals.">
   <link rel="canonical" href="https://feesleuth.com/stripe-fee-calculator.html">
   <meta property="og:title" content="Stripe Fee Calculator (US, International &amp; ACH) | FeeSleuth">
   <meta property="og:description" content="Compare Stripe Card vs. Stripe ACH ($5 cap) on any invoice amount, plus reverse fee calculation.">
@@ -80,7 +80,7 @@
       <span class="eyebrow">Updated 12 December 2026 · US, UK, EU &amp; AU Stripe Math</span>
       <h1 style="margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.025em;">Stripe Fee Calculator (Card, International &amp; ACH)</h1>
       <p style="color:var(--ink-muted);max-width:740px;margin:0 0 24px;">Stripe charges a different rate depending on your account country and where the card was issued. Pick both, and this page uses the rate Stripe publishes for that pair, adds the manual-entry and currency-conversion add-ons where they apply, and sets the result against Stripe ACH Direct Debit (0.8%, capped at $5.00).</p>
-      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 12 December 2026</span><span>Sources: stripe.com/payments/pricing, stripe.com/gb/pricing, stripe.com/ie/pricing, stripe.com/au/pricing</span></div>
+      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 16 December 2026</span><span>Sources: stripe.com/payments/pricing, stripe.com/gb/pricing, stripe.com/ie/pricing, stripe.com/au/pricing</span></div>
 
       <div class="calc-box">
         <div class="grid-3" style="margin-bottom:16px;">
@@ -195,8 +195,8 @@
     (function () {
       // Rates read from Stripe's own pricing pages on 12 December 2026:
       // US: stripe.com/payments/pricing  (2.9% + $0.30 domestic, +0.5% manually entered, +1.5% international, +1% currency conversion, 0.8% ACH capped at $5)
-      // UK: stripe.com/gb/pricing  (1.4% + £0.10 UK and EEA cards, 2.9% + £0.10 all other cards)
-      // IE: stripe.com/ie/pricing  (1.4% + €0.10 EEA and UK cards, 2.9% + €0.10 all other cards)
+      // UK: stripe.com/gb/pricing  (1.5% + £0.20 UK cards, 2.5% + £0.20 EU cards)
+      // IE: stripe.com/ie/pricing  (1.5% + €0.25 EEA cards, 2.5% + €0.25 UK cards)
       // AU: stripe.com/au/pricing  (1.65% + A$0.30 domestic cards, 3.5% + A$0.30 international cards)
       var MARKETS = {
         US: {
@@ -211,20 +211,20 @@
         UK: {
           cur: "GBP", label: "the UK", url: "https://stripe.com/gb/pricing",
           origins: [
-            { id: "eea", label: "UK or EEA card: 1.4% + £0.10", rate: 0.014, fixed: 0.10 },
-            { id: "other", label: "Card from anywhere else: 2.9% + £0.10", rate: 0.029, fixed: 0.10 }
+            { id: "uk", label: "UK card: 1.5% + £0.20", rate: 0.015, fixed: 0.20 },
+            { id: "eu", label: "EU card: 2.5% + £0.20", rate: 0.025, fixed: 0.20 }
           ],
           hasAch: false, hasManual: false, hasFx: false,
-          note: "Stripe prices UK accounts in pounds, and the UK page gives one rate for UK and EEA cards and a higher one for cards from anywhere else. It does not publish the +0.5% manual-entry or +1% conversion add-ons that the US page lists, so those are not modelled here."
+          note: "Stripe prices UK accounts in pounds. The UK page lists 1.5% + £0.20 for standard UK cards and 2.5% + £0.20 for EU cards. It does not publish the +0.5% manual-entry or +1% conversion add-ons that the US page lists, so those are not modelled here."
         },
         IE: {
           cur: "EUR", label: "Ireland", url: "https://stripe.com/ie/pricing",
           origins: [
-            { id: "eea", label: "EEA or UK card: 1.4% + €0.10", rate: 0.014, fixed: 0.10 },
-            { id: "other", label: "Card from anywhere else: 2.9% + €0.10", rate: 0.029, fixed: 0.10 }
+            { id: "eea", label: "EEA card: 1.5% + €0.25", rate: 0.015, fixed: 0.25 },
+            { id: "uk", label: "UK card: 2.5% + €0.25", rate: 0.025, fixed: 0.25 }
           ],
           hasAch: false, hasManual: false, hasFx: false,
-          note: "This uses Stripe's Ireland page, which is its euro schedule. Other euro-area countries publish their own pages and can differ: check yours and use Custom if it does."
+          note: "This uses Stripe's Ireland page, which lists 1.5% + €0.25 for standard EEA cards and 2.5% + €0.25 for UK cards. Other euro-area countries publish their own pages and can differ: check yours and use Custom if it does."
         },
         AU: {
           cur: "AUD", label: "Australia", url: "https://stripe.com/au/pricing",
