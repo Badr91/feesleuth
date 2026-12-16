@@ -66,7 +66,7 @@
       <span class="eyebrow">Updated 10 December 2026 · Free Freelancer Calculator</span>
       <h1 style="margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-0.025em;">Upwork Fee &amp; Take-Home Calculator</h1>
       <p style="color:var(--ink-muted);max-width:740px;margin:0 0 24px;">See exactly how much you keep after Upwork’s freelancer service fee and withdrawal method—plus the exact amount to quote if you want to net your full target rate.</p>
-      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 10 December 2026</span><span>Sources: Upwork help centre (freelancer service fee, how to get paid, currency conversion) and upwork.com/pricing/freelancer</span></div>
+      <div class="article-meta" style="margin:0 0 22px;"><span>By FeeSleuth Editorial Team</span><span>Checked 16 December 2026</span><span>Sources: Upwork help centre (freelancer service fee, how to get paid, currency conversion) and upwork.com/pricing/freelancer</span></div>
 
       <div class="calc-box">
         <div class="grid-3" style="margin-bottom:14px;">
@@ -202,8 +202,8 @@
         us: [
           { id: "ach", label: "US bank (ACH): free", row: "ACH to a US bank", fee: 0,
             note: "Free because your tax address is in the US. This is the only case where an ACH withdrawal costs nothing." },
-          { id: "instant", label: "Instant Pay: $2.00", row: "Instant Pay to a US debit card", fee: 2,
-            note: "$2.00 per transfer. Instant Pay is available to US freelancers only." },
+          { id: "instant", label: "Instant Pay: fee shown at withdrawal", row: "Instant Pay to a US debit card", fee: 0,
+            note: "Upwork no longer publishes a fixed Instant Pay fee: its help pages say the fee may vary by wallet and is shown before you confirm. It is not modelled here, so the total below excludes it. Instant Pay is available to US freelancers only." },
           { id: "wire", label: "USD wire: $50.00", row: "USD wire transfer", fee: 50,
             note: "$50.00 per transfer." },
           { id: "paypal", label: "PayPal: fee in your account", row: "PayPal", fee: 0,
