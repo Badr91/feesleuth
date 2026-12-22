@@ -48,7 +48,7 @@
     <div class="container-narrow">
       <span class="eyebrow">Fee Calculator</span>
       <h1 style="margin:0 0 16px;">What does a client payment cost you, by provider?</h1>
-      <p>Enter an invoice amount, pick how your client pays, and see the published percentage fees side by side. Rates come from each provider's own pricing page, checked November 30, 2026. This is arithmetic on published rates, not a quote.</p>
+      <p>Enter an invoice amount, pick how your client pays, and see the published percentage fees side by side. Rates come from each provider's own pricing page, checked November 30, 2026. This is arithmetic on the published fees, not a quote, and it is not a total end-to-end cost: currency conversion is excluded.</p>
 
       <div class="fc-form">
         <div class="field"><label for="fc-amount">Client payment (USD)</label><input id="fc-amount" type="number" min="0" step="50" value="1000"></div>
@@ -61,10 +61,10 @@
         <div class="field"><label for="fc-intl">Client location</label>
           <select id="fc-intl"><option value="us">US client, you receive USD</option><option value="intl">International client</option></select></div>
       </div>
-      <p style="font-size:.9rem;color:#475569;margin:0 0 16px">Conversion costs are not included in any total below. PayPal lists a 3.00% currency conversion spread for all other transactions (or another amount disclosed during the transaction); Wise and Payoneer have their own conversion pricing. Check the provider's page for your currency.</p>
+      <div style="margin:0 0 14px;padding:12px 14px;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;font-size:.92rem;color:#78350f"><strong>Fees included, currency conversion excluded.</strong> The figures below are the published percentage and fixed fees only. They are not a total end-to-end cost and not a cheapest-provider comparison: currency conversion fees and spreads, and any other applicable charges, are left out. PayPal lists a 3.00% currency conversion spread for all other transactions (or another amount disclosed during the transaction); Wise and Payoneer have their own conversion pricing. Check the provider's page for your currency.</div>
 
       <div class="table-wrap"><table class="fc-table" id="fc-out">
-        <thead><tr><th>Provider and path</th><th class="num">Fee</th><th class="num">You keep</th><th>Not included</th></tr></thead>
+        <thead><tr><th>Provider and path</th><th class="num">Fee</th><th class="num">You keep (before conversion)</th><th>Not included</th></tr></thead>
         <tbody></tbody>
       </table></div>
       <p style="font-size:.9rem;color:#475569" id="fc-note"></p>
@@ -135,7 +135,7 @@
         cells.forEach(function(c,i){var td=document.createElement("td"); td.textContent=c; if(i===1||i===2) td.className="num"+(na?" fc-na":""); tr.appendChild(td);});
         tb.appendChild(tr);
       });
-      $("fc-note").textContent="Capped fees apply: PayPal ACH is 1% up to $10.00. Card totals include the $0.49 USD fixed fee; currency conversion fees and spreads are excluded (PayPal lists a 3.00% spread for conversions). Rates checked "+"November 30, 2026.";
+      $("fc-note").textContent="Fees included, currency conversion excluded. Capped fees apply: PayPal ACH is 1% up to $10.00. Card fees include the $0.49 USD fixed fee; currency conversion fees and spreads are excluded (PayPal lists a 3.00% spread for conversions), so these figures are not a total end-to-end cost. Rates checked "+"November 30, 2026.";
     }
     ["fc-amount","fc-how","fc-intl"].forEach(function(i){$(i).addEventListener("input",run);$(i).addEventListener("change",run);});
     run();
