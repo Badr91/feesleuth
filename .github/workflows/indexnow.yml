@@ -1,0 +1,58 @@
+name: IndexNow ping
+
+# Runs after a GitHub Pages deployment finishes, so the URLs we submit are
+# already live. Only successful deployments of the Pages environment trigger it.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  ping-indexnow:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      contains(github.event.deployment.environment, 'github-pages')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the key file is live
+        run: |
+          set -euo pipefail
+          key=$(curl -sS --fail https://feesleuth.com/033839c670fcd42c5b42c4e4f64fe8b9.txt | tr -d '[:space:]')
+          if [ "$key" != "033839c670fcd42c5b42c4e4f64fe8b9" ]; then
+            echo "Key file is not live or does not match, skipping submission"
+            exit 1
+          fi
+
+      - name: Build the URL list from the live sitemap
+        run: |
+          set -euo pipefail
+          curl -sS --fail https://feesleuth.com/sitemap.xml -o sitemap.xml
+          python3 - <<'PY'
+          import json, re
+          xml = open("sitemap.xml", encoding="utf-8").read()
+          urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
+          payload = {
+              "host": "feesleuth.com",
+              "key": "033839c670fcd42c5b42c4e4f64fe8b9",
+              "keyLocation": "https://feesleuth.com/033839c670fcd42c5b42c4e4f64fe8b9.txt",
+              "urlList": urls,
+          }
+          with open("indexnow.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+          print(f"{len(urls)} URLs collected")
+          PY
+
+      - name: Submit to IndexNow
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o body.txt -w '%{http_code}' \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data @indexnow.json)
+          echo "IndexNow responded with HTTP $code"
+          cat body.txt || true
+          if [ "$code" != "200" ] && [ "$code" != "202" ]; then
+            echo "IndexNow rejected the submission"
+            exit 1
+          fi
